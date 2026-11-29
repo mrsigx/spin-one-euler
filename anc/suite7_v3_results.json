@@ -1,0 +1,148 @@
+{
+  "checks": {
+    "7.1_drift_head_and_general_ab": {
+      "ab_cases_verified": [
+        {
+          "H_neg": 35,
+          "H_pos": 15,
+          "a": "5/9",
+          "b": "4/9",
+          "d": "1/9",
+          "jets": 50,
+          "k": "13/9",
+          "m": "4/3"
+        },
+        {
+          "H_neg": 36,
+          "H_pos": 14,
+          "a": "3/5",
+          "b": "2/5",
+          "d": "1/5",
+          "jets": 50,
+          "k": "7/5",
+          "m": "6/5"
+        },
+        {
+          "H_neg": 33,
+          "H_pos": 17,
+          "a": "7/10",
+          "b": "3/10",
+          "d": "2/5",
+          "jets": 50,
+          "k": "13/10",
+          "m": "9/10"
+        },
+        {
+          "H_neg": 36,
+          "H_pos": 14,
+          "a": "2",
+          "b": "1",
+          "d": "1",
+          "jets": 50,
+          "k": "4",
+          "m": "3"
+        }
+      ],
+      "elgindi_regime_outside_scope": {
+        "a": "-1/10",
+        "b": "11/10",
+        "d": "-6/5"
+      },
+      "pass": true
+    },
+    "7.2_line_of_equilibria": {
+      "D0_eigenvalues": [
+        "0",
+        "-1/9",
+        "13/9"
+      ],
+      "H0_plus_H0sq_diag": [
+        "-20/81",
+        "-20/81",
+        "2"
+      ],
+      "H0_plus_H0sq_symmetric": true,
+      "Omega": [
+        "0",
+        "0",
+        "-1"
+      ],
+      "backward_x2_rate": "1/9",
+      "constant_sublinear_control_pass": true,
+      "ker_D0_equals_span_e1_proved": true,
+      "momentum_residual_zero_pts": 3,
+      "omega_S0_omega_gt_m": "13/9",
+      "pass": true
+    },
+    "7.2b_prop9_general_ab": {
+      "certifies_polynomial_identities_all_ab": true,
+      "grid_points": 9,
+      "pass": true,
+      "rank2_cofactor_witness": "cof(D0)[1][0] == -(a+2b)"
+    },
+    "7.3_rank2_and_cofactor": {
+      "cofactor_matrices_checked": 50,
+      "cross_product_cofactor_verified": 50,
+      "det_ne_1_count": 49,
+      "h_poly_terms": {
+        "x1^0*x2^0*x3^2": "-13/162",
+        "x1^0*x2^2*x3^0": "41/81"
+      },
+      "negative_control_omit_det_caught": 49,
+      "pass": true
+    },
+    "7.4_similarity_morrey_weight": {
+      "net_R_exponent": "0",
+      "pass": true,
+      "s_exponent": "-2/3",
+      "tail_radial_exponent": "-13/4",
+      "tonelli_factor": "3"
+    },
+    "7.5_parent_window": {
+      "early_error_exp": "1/12",
+      "euler_dissipation_exp": "2/3",
+      "euler_duration_exp": "2",
+      "negative_control_omit_grad_exp": "1",
+      "pass": true,
+      "pulse_exp": "0",
+      "ramp_w_indicator_samples": {
+        "-1": "0",
+        "-1/2": "1",
+        "-1/4": "1",
+        "-3/4": "1/2",
+        "-7/8": "1/4",
+        "0": "1"
+      },
+      "viscous_error_exp": "1/12",
+      "w_eq_1_threshold_r": "1/256"
+    },
+    "7.6_signed_packet": {
+      "box": [
+        "[1,2]",
+        "[1,2]",
+        "[0,1]"
+      ],
+      "curl_conv_3": "4*x1*x2",
+      "full_equals_deviatoric_pointwise": true,
+      "integral_full_exact": "-1/27783000",
+      "integral_ibp_exact": "-1/27783000",
+      "pass": true
+    },
+    "7.7_prop12_exponents_and_swirl": {
+      "S_exp": "1/6",
+      "early_time_T_exps": [
+        "-1/3",
+        "-5/12"
+      ],
+      "non_radial_control_caught": true,
+      "pass": true,
+      "swirl_orthogonal": true,
+      "zoom_dissipation_exp": "-1/12"
+    }
+  },
+  "determinism_note": "Written as canonical LF-delimited UTF-8 bytes; python_version records the interpreter used and is excluded from cross-interpreter byte-determinism claims.",
+  "python_version": "3.14.5",
+  "schema": "O1-SUITE7-VERIFICATION-V3",
+  "scope_qualification": "Exact rational checks of algebraic identities, scaling exponents, matrix identities, and explicit fixtures only; does not certify analytic limit-set, null-basin, or global PDE existence/nonexistence proofs.",
+  "verdict": "SUITE_7_V3_PASS"
+}

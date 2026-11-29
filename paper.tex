@@ -1,0 +1,502 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=1.0in,vmargin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\dive}{\operatorname{div}}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\Qeu}{Q_{\mathrm{eu}}}
+\newcommand{\utxt}[1]{\mbox{\normalfont #1}}
+
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+
+\hypersetup{
+  pdfauthor={Brandon Hacker},
+  pdftitle={Critical spin-one Euler tails and terminal estimates for a Navier-Stokes parent}
+}
+
+\begin{document}
+
+\begin{center}
+{\LARGE Critical spin-one Euler tails and terminal estimates\\[3pt]
+for a Navier-Stokes parent\par}
+\vspace{0.75em}
+{\large Brandon Hacker\par}
+\vspace{0.3em}
+{\small November 28, 2026 \quad (revised November 29, 2026)}
+\end{center}
+
+\begin{abstract}
+Dylan Z.~Liu's Liouville theorem implies that every global sublinear $C^1$ stationary Euler similarity profile in three dimensions is constant below the half-scaling exponent, $0<\gamma<1/2$. We give a self-contained account of Liu's proof in three dimensions. We use his Bernoulli function, vorticity transport and rank argument, with an elementary expanding-cone proof that the exceptional basin has measure zero and a strain estimate along the remaining trajectories. At $\gamma=4/9$ the theorem excludes a stationary completion of the critical spin-one tail in this class. For an unforced suitable weak Navier--Stokes parent with a scale-invariant dissipation bound, a parabolic-window momentum identity relates the terminal trace to the signed convective stress. Under an additional uniform weak-$L^{12/5}$ bound, a cutoff local-energy inequality shows that a nonzero weak terminal tangent requires a strictly positive lower limit of the inward energy flux through some cutoff annulus. A prescribed pure-swirl comparison field has zero convective pairing and positive terminal pairing for an azimuthal test, so its momentum equation requires a force. Whether an unforced parent can sustain such a tangent remains open.
+\end{abstract}
+
+\section{Introduction, main theorem, and scope}\label{sec:intro}
+
+Backward self-similar solutions to the three-dimensional incompressible Euler equations of the form
+\begin{equation}\label{eq:ss-ansatz}
+  u(y,\tau) = (-\tau)^{-a} V\bigl(y / (-\tau)^b\bigr), \qquad \tau < 0, \quad a + b = 1,
+\end{equation}
+lead to the stationary similarity profile system
+\begin{equation}\label{eq:profile}
+  a V + (bx + V)\cdot\nabla V + \nabla P = 0, \qquad \dive V = 0 \qquad \utxt{on } \R^3.
+\end{equation}
+For $c:=a+b>0$, set $\widetilde U:=V/c$, $\widetilde P := P/c^2$, and $\gamma := b/c$. Dividing \eqref{eq:profile} by $c^2$ gives
+\begin{equation}\label{eq:liu-normalized}
+  (1-\gamma)\widetilde U + \gamma(x\cdot\nabla)\widetilde U + (\widetilde U\cdot\nabla)\widetilde U + \nabla\widetilde P = 0, \qquad \dive\widetilde U = 0.
+\end{equation}
+For fixed $c>0$, $a=c(1-\gamma)$ and $b=c\gamma$, so $a>b>0$ is equivalent to $0<\gamma<1/2$. The change of variables preserves $C^1$ regularity and sublinear growth. Theorem~\ref{thm:main} is precisely the three-dimensional part of Liu's Theorem~1.1 \cite{Liu}, which is stated for $d=2$ or $3$. We use $d=3$.
+
+At $(a,b)=(5/9,4/9)$ this theorem excludes any global $C^1$ stationary completion of the spin-one tail $A(x)=|x|^{-9/4}(e_3\times x)$, with or without axisymmetry. Appendix~\ref{app:branch2} instead considers an unsteady parent flow. Its momentum identity measures a signed stress, and its local-energy inequality gives a necessary flux condition for a nonzero terminal tangent. A prescribed swirl field illustrates the force required when the convective pairing vanishes.
+
+\begin{theorem}[Three-dimensional case of Liu's $C^1$ Liouville theorem]\label{thm:main}
+Let $a > b > 0$, and define
+\begin{equation}\label{eq:rates}
+  d := a - b > 0, \qquad m := 3b > 0, \qquad k := m + d = a + 2b > m.
+\end{equation}
+Suppose $V \in C^1(\R^3;\R^3)$ and $P \in C^1(\R^3)$ solve \eqref{eq:profile} on $\R^3$ and obey the sublinear growth bound
+\begin{equation}\label{eq:sublinear}
+  V(x) = o(|x|) \qquad \utxt{as } |x| \to \infty.
+\end{equation}
+Then $V$ is constant on $\R^3$ and $P(x) = -a\,V\cdot x + C$ for some $C \in \R$. In particular, if $V(x) \to 0$ as $|x| \to \infty$ or if $V \in L^{p,\infty}(\R^3)$ for some $p \in (0,\infty)$, then $V \equiv 0$.
+\end{theorem}
+
+\begin{corollary}[Exclusion of global $C^1$ non-axisymmetric spin-one completions]\label{cor:spin1}
+At $(a,b) = (5/9, 4/9)$, there is no global solution $(V,P) \in C^1(\R^3;\R^3) \times C^1(\R^3)$ of \eqref{eq:profile} satisfying $V(x) = |x|^{-9/4}(e_3 \times x) + o(|x|^{-5/4})$ as $|x|\to\infty$ (more generally, by Theorem~\ref{thm:main}, no non-constant global $C^1$ sublinear solution exists), regardless of non-axisymmetry, higher core multipoles, or pressure normalization.
+\end{corollary}
+
+\begin{proof}
+Such a profile decays to zero as $|x|\to\infty$, so $V(x) = o(|x|)$. Theorem~\ref{thm:main} forces $V \equiv 0$, contradicting the leading $O(|x|^{-5/4})$ non-zero tail $|x|^{-9/4}(e_3\times x)$.
+\end{proof}
+
+Throughout Sections~\ref{sec:flow}--\ref{sec:proof}, we write
+\begin{equation}\label{eq:drift-not}
+  B(x) := bx + V(x), \qquad \Omega := \curl B = \curl V, \qquad (DB)_{ij} := \partial_j B_i, \qquad S := \frac{1}{2}(DB + DB^T).
+\end{equation}
+The two competing rates governing vorticity are the volume dilation $m = \dive B = 3b$ and the Cauchy--Weber damping exponent $k = m + d$; the strict gap $k - m = d > 0$ drives both the drift-head monotonicity and the vorticity decay outside the bad-equilibrium basin.
+
+\begin{remark}[Regularity and unsteady-limit scope boundaries]\label{rem:scope}
+Theorem~\ref{thm:main} applies to a putative tail completion \emph{only} if the completion is a global $C^1(\R^3)$ sublinear solution of \eqref{eq:profile}, including across the origin and any symmetry axis. Completions known only in H\"older classes $C^{0,\alpha}$, weak energy spaces $H^1_{\mathrm{loc}} \cap L^{12/5,\infty}$, or with a lower-dimensional singular set are outside the proof: neither a $C^1$ flow derivative, nor the Cauchy--Weber identity \eqref{eq:cw}, nor the rank-two inverse-function chart of Lemma~\ref{lem:rank2} is justified without global $C^1$ regularity. Likewise, Theorem~\ref{thm:main} treats exact stationary similarity profiles and does \emph{not} exclude general unsteady ancient Euler limits arising in Open Problem~\textbf{(O1)} of the parent Navier--Stokes problem \cite{HackerTypeII} (see Appendix~\ref{app:branch2}).
+\end{remark}
+
+\begin{remark}[Parameter boundary, Elgindi scaling check, and literature context]\label{rem:params-lit}
+\leavevmode
+\begin{enumerate}
+  \item \emph{Parameter boundary:} Confinement uses $b > 0$; drift-head monotonicity and the strict transport gap $k - m = d$ use $d = a - b > 0$. The proof never invokes $a + b = 1$; restricted to the Euler line $a + b = 1$, the condition $a > b > 0$ is precisely $0 < b < 1/2$. The argument fails at $d \le 0$: at $d = 0$ the drift head is conserved and the gap $k - m$ vanishes, while for $d < 0$ the gap reverses sign.
+  \item \emph{Elgindi $C^{1,\alpha}$ blowup cross-check:} In Elgindi's self-similar $C^{1,\alpha}$ Euler blowup \cite{Elg21}, the vorticity scales as $\omega(t,x) = (1-t)^{-1} U_0(x/(1-t)^\lambda)$ with $\lambda > 1$, so velocity scales as $(1-t)^{\lambda-1}$ at spatial scale $(1-t)^\lambda$. In the notation of \eqref{eq:ss-ansatz}--\eqref{eq:profile}, this corresponds to $b = \lambda > 1$, $a = 1 - \lambda < 0$, and $d = 1 - 2\lambda < -1 < 0$. Hence that sublinear $C^{1,\alpha}$ profile lies strictly outside Theorem~\ref{thm:main} by its \emph{exponents}, not by insufficient regularity.
+  \item Liu's proof combines backward confinement, a monotone Bernoulli function and vorticity transport with a rank obstruction on nonpoint limit sets \cite[Lemmas 2.1, 6.1--6.3 and 7.2]{Liu}. We follow this strategy, including the finite-length argument near an arc of equilibria. Our proof of nullity uses an expanding cone in place of Liu's center-stable manifold argument \cite[Lemma 4.1]{Liu}. A strain threshold then gives decay on the remaining trajectories.
+  \item \emph{Related self-similar exclusions:} The backward-trajectory and Cauchy--Weber transport mechanism sits structurally alongside vorticity-transport self-similar exclusions of Chae \cite{Chae07} and rescaled-flow arguments of Chae--Tsai \cite{CT14}, except that here no far-field smallness of $DV$ or global $L^p$ integrability of $\Omega$ is assumed, while stationarity is essential for the autonomous drift head and equilibrium analysis (so the proof does not automatically transfer to discretely self-similar / similarity-time periodic flows). The method is distinct from the local energy-flux and scaling comparisons of Chae--Shvydkoy \cite{CS13}, as it bounds the Lebesgue measure of an exceptional equilibrium basin rather than large-radius energy fluxes. The axisymmetric Euler-length and similarity frameworks of Constantin--Ignatova--Vicol \cite{CIV26a,CIV26b} give further context for the spin-one application.
+\end{enumerate}
+\end{remark}
+
+\section{Complete \texorpdfstring{$C^1$}{C1} flow, backward confinement, and Cauchy--Weber transport}\label{sec:flow}
+
+Backward confinement follows Liu's radial estimate \cite[Lemma 2.1]{Liu}.
+
+\begin{lemma}[Complete $C^1$ flow and backward confinement]\label{lem:flow}
+Under the hypotheses of Theorem~\ref{thm:main}, the drift field $B = bx + V$ generates a complete $C^1$ flow $\Phi_t : \R^3 \to \R^3$ ($t \in \R$) with jointly continuous $\partial_t D\Phi_t(x) = DB(\Phi_t x)\,D\Phi_t(x)$. For every $x \in \R^3$, the backward trajectory $z(t) := \Phi_{-t} x$ ($t \ge 0$) enters a fixed closed ball $\overline{B_{R_0}}$ in finite time and remains there for all subsequent $t$. Its $\omega$-limit set
+\[
+  K := \bigcap_{n=1}^\infty \overline{\{z(t) : t \ge n\}}
+\]
+is nonempty, compact, and connected, and $\dist(z(t), K) \to 0$ as $t \to \infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:sublinear}, the integer
+\[
+  R_0 := \min\bigl\{n \in \N : n \ge 1,\ |V(y)| \le \tfrac{b}{2}|y| \utxt{ for all } |y| \ge n\bigr\}
+\]
+is well defined. Consequently $|B(y)| \le C(1 + |y|)$ on $\R^3$ with $C := \frac{3b}{2} + \sup_{\overline{B_{R_0}}} |B|$. Local existence and uniqueness of integral curves follow by contraction on compact balls from the local bound on $DB$, and Gr\"onwall's inequality gives $1 + |\Phi_t x| \le (1 + |x|) e^{C|t|}$ in either time direction. A finite maximal time is therefore impossible: on any bounded time interval the orbit stays inside a compact ball where $|B|$ is bounded, so its endpoint limit exists and permits continuation. Uniqueness yields the group law $\Phi_{t+s} = \Phi_t \circ \Phi_s$ and inverse $\Phi_{-t}$.
+
+For each $x \in \R^3$, let $F(t,x)$ solve the linear variational equation
+\[
+  \partial_t F(t,x) = DB(\Phi_t x)\,F(t,x), \qquad F(0,x) = I.
+\]
+On any compact time interval $[-T,T]$, trajectories starting near $x$ remain in a common compact ball and obey $|\Phi_t y - \Phi_t x| \le C_T |y - x|$ by Gr\"onwall. Subtracting their integral equations and linearizing $B$ about $\Phi_t x$, uniform continuity of $DB$ on that ball renders the linearization remainder $o(|y-x|)$ uniformly in $t \in [-T,T]$. A second Gr\"onwall estimate yields $\Phi_t y - \Phi_t x = F(t,x)(y - x) + o(|y - x|)$, so $D\Phi_t(x) = F(t,x)$. Continuous dependence of solutions to the linear integral equation on the continuous coefficient $DB(\Phi_t x)$ makes $D\Phi_t(x)$---and hence $\partial_t D\Phi_t(x) = DB(\Phi_t x)\,D\Phi_t(x)$---jointly continuous in $(t,x)$. Thus each $\Phi_t$ is a $C^1$ diffeomorphism.
+
+Along $z(t) = \Phi_{-t} x$, whenever $|z(t)| \ge R_0$ we have $z \cdot B(z) = b|z|^2 + z\cdot V(z) \ge \frac{b}{2}|z|^2$, so
+\begin{equation}\label{eq:inward}
+  \frac{d}{dt}|z(t)|^2 = -2\,z(t)\cdot B(z(t)) \le -b|z(t)|^2 \le -b R_0^2.
+\end{equation}
+Hence $z(t)$ enters $\overline{B_{R_0}}$ within time at most $(|x|^2 - R_0^2)_+ / (b R_0^2)$, and the strict inward inequality \eqref{eq:inward} on $\partial B_{R_0}$ prevents any subsequent exit. Thus $\{z(t) : t \ge 0\}$ has compact closure.
+
+Set $K_n := \overline{\{z(t) : t \ge n\}}$. Each $K_n$ is nonempty, compact, and connected (as the closure of the continuous image of $[n,\infty)$), and $K_{n+1} \subset K_n$. Hence $K = \bigcap_{n \ge 1} K_n$ is nonempty and compact, and coincides with the set of sequential limits $\lim_{j\to\infty} z(t_j)$ with $t_j \to \infty$. If $K$ were disconnected, two disjoint nonempty closed subsets covering it could be separated by disjoint open sets $U, W$; by compactness and nesting, $K_n \subset U \cup W$ for all sufficiently large $n$ while $K_n$ meets both $U$ and $W$, contradicting connectedness of $K_n$. Finally, if $\dist(z(t), K) \not\to 0$, there would exist $\delta_0 > 0$ and $t_j \to \infty$ with $\dist(z(t_j), K) \ge \delta_0$; passing to a convergent subsequence inside the compact orbit closure yields a limit in $K$, a contradiction.
+\end{proof}
+
+The monotone drift head and $C^1$ vorticity transport are Liu's \cite[Eq.~(7) and Lemma 7.2]{Liu}. We write transport in vector form and derive it by circulation around a transported disk.
+
+\begin{lemma}[Drift-head monotonicity and $C^1$ Cauchy--Weber transport]\label{lem:head-cw}
+Define the modified pressure and drift head
+\begin{equation}\label{eq:head-def}
+  \pi(x) := P(x) - \frac{ab}{2}|x|^2, \qquad h(x) := \frac{1}{2}|B(x)|^2 + \pi(x).
+\end{equation}
+Then $h \in C^1(\R^3)$ satisfies
+\begin{equation}\label{eq:head-id}
+  \nabla h = B \times \Omega - d B, \qquad B \cdot \nabla h = -d |B|^2.
+\end{equation}
+Moreover, for every $x \in \R^3$ and every $t \in \R$,
+\begin{equation}\label{eq:cw}
+  \Omega(\Phi_t x) = e^{-kt} D\Phi_t(x)\,\Omega(x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $B = bx + V$, equation \eqref{eq:profile} rearranges to
+\[
+  (B\cdot\nabla)B = b B + (B\cdot\nabla)V = b B - a V - \nabla P = b B - a(B - bx) - \nabla P = -d B - \nabla\pi,
+\]
+together with $\dive B = 3b = m$. Using the $C^1$ component identity $(B\times\Omega)_i = \sum_j B_j(\partial_i B_j - \partial_j B_i) = \partial_i(\frac{1}{2}|B|^2) - ((B\cdot\nabla)B)_i$, substituting $(B\cdot\nabla)B = -d B - \nabla\pi$ immediately gives \eqref{eq:head-id}.
+
+For \eqref{eq:cw}, let $\gamma$ be any closed piecewise-$C^1$ parametrized loop and set $\Gamma(t,s) := \Phi_t(\gamma(s))$. On each smooth parameter piece, $\Gamma_s(t,s) = D\Phi_t(\gamma(s))\,\gamma'(s)$ and $\partial_t \Gamma_s(t,s) = DB(\Gamma(t,s))\,\Gamma_s(t,s)$ are jointly continuous by Lemma~\ref{lem:flow}. Differentiating the circulation $\mathcal{C}(t) := \oint_{\Phi_t\gamma} B \cdot d\ell$ under the integral sign on each compact piece gives
+\begin{align*}
+  \mathcal{C}'(t)
+  &= \int \Bigl[\bigl((DB\,B)(\Gamma)\bigr)\cdot \Gamma_s + B(\Gamma)\cdot \bigl(DB(\Gamma)\Gamma_s\bigr)\Bigr]\,ds \\
+  &= \int \Bigl[\bigl(-d B(\Gamma) - \nabla\pi(\Gamma)\bigr)\cdot\Gamma_s + \nabla\bigl(\tfrac{1}{2}|B|^2\bigr)(\Gamma)\cdot\Gamma_s\Bigr]\,ds \\
+  &= -d\,\mathcal{C}(t) + \int \partial_s\Bigl[\bigl(\tfrac{1}{2}|B|^2 - \pi\bigr)(\Gamma(t,s))\Bigr]\,ds
+   = -d\,\mathcal{C}(t),
+\end{align*}
+where the exact integral vanishes because $\frac{1}{2}|B|^2 - \pi$ is a single-valued $C^1$ scalar on $\R^3$ and $\gamma$ is closed. Thus $\mathcal{C}(t) = e^{-dt}\mathcal{C}(0)$.
+
+Now fix $x \in \R^3$, an orthonormal positively oriented frame $(e_u, e_v, n)$ with $n = e_u \times e_v$, and a radius $\rho > 0$. Consider the planar disk $D_\rho := \{(u,v) \in \R^2 : u^2 + v^2 \le \rho^2\}$ and its transported $C^1$ surface $\sigma(u,v) := \Phi_t(x + u e_u + v e_v)$. Mollifying $\sigma$ on a neighborhood of $D_\rho$ yields smooth maps $\sigma_\varepsilon \to \sigma$ in $C^1(D_\rho;\R^3)$ as $\varepsilon \downarrow 0$. For each smooth $\sigma_\varepsilon$, the classical planar Stokes theorem applied to the pullback of the $C^1$ one-form $B \cdot d\ell$ gives
+\[
+  \oint_{\partial D_\rho} B(\sigma_\varepsilon)\cdot d\sigma_\varepsilon
+  = \iint_{D_\rho} \Omega(\sigma_\varepsilon)\cdot (\partial_u\sigma_\varepsilon \times \partial_v\sigma_\varepsilon)\,du\,dv.
+\]
+Since $B \in C^1$, $\Omega \in C^0$, and $\sigma_\varepsilon \to \sigma$ uniformly in $C^1(D_\rho)$, both sides converge as $\varepsilon \downarrow 0$, establishing Stokes' formula for $\sigma$ without differentiating $\Omega$. At $y = x + u e_u + v e_v$, the scalar triple product identity gives
+\[
+  \partial_u\sigma(u,v) \times \partial_v\sigma(u,v)
+  = \bigl(D\Phi_t(y)e_u\bigr) \times \bigl(D\Phi_t(y)e_v\bigr)
+  = \cof(D\Phi_t(y))\,n.
+\]
+Combining with $\mathcal{C}(t) = e^{-dt}\mathcal{C}(0)$, dividing by $\pi\rho^2$, and letting $\rho \downarrow 0$ yields, by continuity of $\Omega$ and $D\Phi_t$,
+\[
+  \Omega(\Phi_t x)\cdot \cof(D\Phi_t(x))\,n = e^{-dt}\,\Omega(x)\cdot n \qquad \forall n \in \R^3.
+\]
+Writing $F(t) := D\Phi_t(x)$, Jacobi's formula and $\partial_t F = DB(\Phi_t x)\,F$ yield
+\[
+  \partial_t \det F = (\dive B)(\Phi_t x)\det F = m\det F, \qquad \det F(0) = 1,
+\]
+hence $\det F(t) = e^{mt}$. Substituting $\cof(F)^T = (\det F)\,F^{-1} = e^{mt} F^{-1}$ gives $e^{mt} F(t)^{-1}\Omega(\Phi_t x) = e^{-dt}\Omega(x)$, which is \eqref{eq:cw} since $m + d = k$.
+\end{proof}
+
+\section{Bad equilibria and the \texorpdfstring{$C^1$}{C1} rank-two singleton limit-set lemma}\label{sec:rank2}
+
+Call an equilibrium $p \in \R^3$ ($B(p) = 0$) \emph{bad} if $\lambda_{\max}(S(p)) > m$, where $S(p) = \frac{1}{2}(DB(p) + DB(p)^T)$.
+
+The rank argument below follows the critical-arc and finite-length mechanism of \cite[Lemmas 6.1--6.3]{Liu}. Here we obtain the arc by following exits through a coordinate box.
+
+\begin{lemma}[Bad-equilibrium spectrum and singleton limit sets]\label{lem:rank2}
+Every bad equilibrium $p$ satisfies:
+\begin{enumerate}
+  \item $DB(p)$ has an eigenvalue with strictly negative real part;
+  \item if $\det DB(p) = 0$, then $\operatorname{rank} DB(p) = 2$ and $0$ is a simple eigenvalue of $DB(p)$.
+\end{enumerate}
+Moreover, if the backward $\omega$-limit set $K$ of any $x \in \R^3$ contains a bad equilibrium $p$, then $K = \{p\}$ (and consequently $\Phi_{-t} x \to p$ as $t \to \infty$).
+\end{lemma}
+
+\begin{proof}
+At any equilibrium $p$, $\Phi_t(p) = p$ and $D\Phi_t(p) = e^{t\,DB(p)}$. Differentiating \eqref{eq:cw} at $t = 0$ with $x = p$ fixed yields
+\begin{equation}\label{eq:eq-eig}
+  DB(p)\,\Omega(p) = k\,\Omega(p).
+\end{equation}
+If $\Omega(p) \neq 0$, then $\Omega(p)\cdot S(p)\Omega(p) = \Omega(p)\cdot DB(p)\Omega(p) = k|\Omega(p)|^2$, so $\lambda_{\max}(S(p)) \ge k > m$ and $p$ is automatically bad. Because $\operatorname{tr} DB(p) = m$ and $k$ is an eigenvalue, the remaining two eigenvalues have real parts summing to $m - k = -d < 0$; hence at least one has strictly negative real part, and if $\det DB(p) = 0$ the spectrum is $\{k, 0, -d\}$ (three distinct real eigenvalues). If instead $\Omega(p) = 0$, then $DB(p) = S(p)$ is real symmetric with trace $m$. At a bad point its largest eigenvalue obeys $\lambda_1 > m$, forcing the remaining two real eigenvalues to satisfy $\lambda_2 + \lambda_3 = m - \lambda_1 < 0$, so at least one is strictly negative; if $\det DB(p) = 0$ the spectrum is $\{\lambda_1, 0, m - \lambda_1\}$, again with three distinct real eigenvalues. This proves assertions (1) and (2).
+
+Next, along $z(t) = \Phi_{-t} x$ ($t \ge 0$), equation \eqref{eq:head-id} gives
+\begin{equation}\label{eq:h-monotone}
+  \frac{d}{dt} h(z(t)) = -B(z(t))\cdot \nabla h(z(t)) = d\,|B(z(t))|^2 \ge 0.
+\end{equation}
+By Lemma~\ref{lem:flow}, $z(t)$ stays in a compact ball, so $h(z(t))$ increases monotonically to a finite limit $L := \lim_{t\to\infty} h(z(t))$ and $\int_0^\infty |B(z(t))|^2\,dt < \infty$. Since $\frac{d}{dt} B(z(t)) = -DB(z(t))B(z(t))$ is bounded on the compact orbit closure, $B(z(t))$ is uniformly continuous on $[0,\infty)$ and therefore $B(z(t)) \to 0$ as $t \to \infty$ (otherwise disjoint intervals of fixed positive length on which $|B(z(t))|$ stays bounded below would violate square-integrability). Consequently
+\begin{equation}\label{eq:K-loc}
+  K \subset \{y \in \R^3 : B(y) = 0,\ h(y) = L\}.
+\end{equation}
+Note also that if $h(z(t_*)) = L$ at some finite time $t_* \ge 0$, then monotonicity gives $h(z(t)) \equiv L$ for all $t \ge t_*$, hence $B(z(t_*)) = 0$ by \eqref{eq:h-monotone}, so $z(t)$ is stationary (in fact $x$ is an equilibrium by uniqueness).
+
+Now suppose $p \in K$ is bad. If $\det DB(p) \neq 0$, then $p$ is an isolated zero of $B$ by the inverse function theorem, and connectedness of $K$ (Lemma~\ref{lem:flow}) forces $K = \{p\}$. Assume therefore that $\det DB(p) = 0$, so $\operatorname{rank} DB(p) = 2$. Pick indices $i,j \in \{1,2,3\}$ such that $\nabla B_i(p), \nabla B_j(p)$ are linearly independent, and choose a vector $v \in \R^3$ outside their span. Setting $\ell(y) := v\cdot(y - p)$, the $C^1$ map
+\[
+  \Psi(y) := \bigl(\ell(y), B_i(y), B_j(y)\bigr) =: (\ell, w_1, w_2)
+\]
+has invertible Jacobian at $p$, so it admits a $C^1$ inverse $X = \Psi^{-1}$ on a neighborhood of $0 \in \R^3$. Every equilibrium in the chart lies on $\{w = 0\}$; crucially, we do \emph{not} assume the converse.
+
+Suppose for contradiction that $K \neq \{p\}$. Choose a closed coordinate box $\mathcal{B} = [-\delta,\delta] \times \overline{B_2(0,\delta)}$ interior to the domain of $X$ such that $X(\mathcal{B})$ misses some point $y_* \in K$. Because both $p$ and $y_*$ lie in $K$, there are times $t_n \to \infty$ with $z(t_n) \to p$ followed by first exit times $s_n > t_n$ from $X(\mathcal{B})$. On $[t_n, s_n]$, the transverse coordinates obey $|w(t)| \le |B(z(t))| \to 0$ uniformly as $n \to \infty$, so for all sufficiently large $n$ the exit at $s_n$ must occur through one of the two $\ell$-faces $\ell = \pm \delta$. Passing to a subsequence, all exits occur through the same face, say $\ell = +\delta$. For every fixed $\ell_0 \in (0,\delta]$, the intermediate value theorem produces crossings $\tau_n \in [t_n, s_n]$ with $\ell(z(\tau_n)) = \ell_0$ and $w(z(\tau_n)) \to 0$, hence $z(\tau_n) \to X(\ell_0, 0) \in K$. Together with $p = X(0,0) \in K$, the entire nontrivial curve segment $\{X(\ell, 0) : \ell \in [0,\delta]\}$ lies in $K$, and by \eqref{eq:K-loc},
+\[
+  B(X(\ell, 0)) = 0 \qquad \utxt{and} \qquad h(X(\ell, 0)) = L \qquad \utxt{for all } \ell \in [0,\delta].
+\]
+
+Fix an interior point $q = X(\ell_*, 0)$ with $\ell_* \in (0,\delta)$, and choose a smaller closed box $\mathcal{B}' = [\ell_* - \eta, \ell_* + \eta] \times \overline{B_2(0,\eta)} \subset \mathcal{B}$ with $[\ell_* - \eta, \ell_* + \eta] \subset (0,\delta)$. On $\mathcal{B}'$, let $C_B \ge 1$ bound $\|D_w(B \circ X)\|$, $C_X$ bound $\|D_w X\|$, and $C_\Omega$ bound $|\Omega \circ X|$. Integrating along the straight transverse segment $\theta \mapsto (\ell, \theta w)$ ($\theta \in [0,1]$) from $(\ell, 0)$ (where $B = 0$ and $h = L$) and using $|\nabla h| \le (C_\Omega + d)|B|$ from \eqref{eq:head-id}, we obtain for every $(\ell, w) \in \mathcal{B}'$:
+\[
+  |w| \le |B(X(\ell, w))| \le C_B |w|,
+  \qquad
+  |h(X(\ell, w)) - L| \le \int_0^1 (C_\Omega + d)\,C_B \theta |w|\, C_X |w|\,d\theta \le C' |w|^2,
+\]
+where $C' := \max\bigl\{1,\, \frac{1}{2}(C_\Omega + d) C_X C_B\bigr\}$. Since $|w| \le |B|$ and $L - h(z(t)) \ge 0$, every trajectory point $z(t) \in X(\mathcal{B}')$ with $h(z(t)) < L$ satisfies $\sqrt{L - h(z(t))} \le \sqrt{C'}\,|B(z(t))|$, and therefore by \eqref{eq:h-monotone},
+\begin{equation}\label{eq:lojasiewicz}
+  -\frac{d}{dt}\sqrt{L - h(z(t))}
+  = \frac{d\,|B(z(t))|^2}{2\sqrt{L - h(z(t))}}
+  \ge \frac{d}{2\sqrt{C'}}\,|B(z(t))|
+  = \frac{d}{2\sqrt{C'}}\,|\dot{z}(t)|.
+\end{equation}
+Integrating \eqref{eq:lojasiewicz} from any visit $t_{\mathrm{visit}}$ in $X(\mathcal{B}')$ until any first exit time $t_{\mathrm{exit}}$ (noting that finite-time arrival at $h = L$ merely stops the orbit) bounds the Euclidean arclength by
+\[
+  \int_{t_{\mathrm{visit}}}^{t_{\mathrm{exit}}} |\dot{z}(t)|\,dt
+  \le \frac{2\sqrt{C'}}{d}\,\sqrt{L - h(z(t_{\mathrm{visit}}))}.
+\]
+Choose $\rho > 0$ so that the closed physical ball $\overline{B(q,\rho)}$ lies in $X(\mathcal{B}')$. Since $q \in K$ and $h(z(t)) \uparrow L$, there is a visit $t_{\mathrm{visit}}$ with $z(t_{\mathrm{visit}}) \in B(q, \rho/4)$ and $\frac{2\sqrt{C'}}{d}\sqrt{L - h(z(t_{\mathrm{visit}}))} < \rho/2$. The trajectory can never exit $\overline{B(q,\rho)}$, hence has finite total arclength on $[t_{\mathrm{visit}}, \infty)$ and converges to a single point, contradicting $K \neq \{p\}$. Thus $K = \{p\}$.
+\end{proof}
+
+\section{Null bad basin, vorticity vanishing, and proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1}}\label{sec:proof}
+
+Liu uses a center-stable disk for trajectories converging to an equilibrium \cite[Lemma 4.1]{Liu}. We give a cone proof for the exceptional basin and estimate stretching directly on its complement.
+
+\begin{lemma}[Null bad basin and $\Omega \equiv 0$]\label{lem:null-basin}
+The set of points $x \in \R^3$ whose backward trajectory $\Phi_{-t} x$ converges to a bad equilibrium as $t \to \infty$ has three-dimensional Lebesgue measure zero. Consequently $\Omega \equiv 0$ on $\R^3$.
+\end{lemma}
+
+\begin{proof}
+Set $f := \Phi_{-1}$, a $C^1$ diffeomorphism of $\R^3$. Fix any bad equilibrium $p$ and write $D := Df(p) = e^{-DB(p)}$. By Lemma~\ref{lem:rank2}(1), $DB(p)$ has an eigenvalue of strictly negative real part, so the real generalized spectral subspace $E \subset \R^3$ of $D$ corresponding to eigenvalues of modulus $> 1$ is nonzero ($\dim E \ge 1$). Let $F \subset \R^3$ be the complementary $D$-invariant real spectral subspace of eigenvalue moduli $\le 1$ ($\dim F \le 2$). Let $\rho > 1$ be the smallest eigenvalue modulus of $D|_E$, and choose constants
+\[
+  1 < \lambda' < \mu < \rho
+\]
+(for example, the interior third-division points of $[1,\rho]$). Put $D|_E$ and $D|_F$ in real Jordan form, using Euclidean norms on individual real ($1\times 1$) and complex-pair ($2\times 2$) blocks and taking the maximum over chain entries and chains; rescaling successive chain vectors by $1, \delta, \delta^2, \ldots$ makes every off-diagonal shift have norm $\le \delta$ while leaving diagonal blocks as multiplications or rotation-dilations of exact eigenvalue modulus. Choosing $0 < \delta < \min(\rho - \mu,\, \lambda' - 1)$ equips $E$ and $F$ with adapted norms $|\cdot|_E, |\cdot|_F$ satisfying
+\[
+  |De|_E \ge \mu |e|_E \quad (e \in E), \qquad |Du|_F \le \lambda' |u|_F \quad (u \in F),
+\]
+including when $D|_F$ has unit-circle eigenvalues with nontrivial Jordan blocks.
+
+Equip $\R^3 = E \oplus F$ with the product max-norm $\|(\Delta_E, \Delta_F)\| := \max(|\Delta_E|_E, |\Delta_F|_F)$ and fix $\varepsilon > 0$ such that
+\begin{equation}\label{eq:cone-eps}
+  \mu - 2\varepsilon > \max(1,\ \lambda' + 2\varepsilon).
+\end{equation}
+Since $f$ is $C^1$, there exists a bounded convex open neighborhood $U_p$ of $p$ with $\sup_{y \in U_p} \|Df(y) - D\| < \varepsilon$, where $\|\cdot\|$ on matrices denotes the operator norm induced by the product max-norm. By the mean-value inequality along segments in convex $U_p$, any $x_1, x_2 \in U_p$ with $\Delta = x_2 - x_1 = (\Delta_E, \Delta_F)$ satisfy $\|R\| \le \varepsilon\|\Delta\|$ for $R := (f(x_2) - f(x_1)) - D\Delta$. If $\Delta \neq 0$ lies in the cone $|\Delta_E|_E \ge |\Delta_F|_F$ (so $\|\Delta\| = |\Delta_E|_E > 0$), then, $E$ and $F$ being $D$-invariant, $\Delta^{\mathrm{new}}_E = D\Delta_E + R_E$ and $\Delta^{\mathrm{new}}_F = D\Delta_F + R_F$ with $\max(|R_E|_E, |R_F|_F) = \|R\| \le \varepsilon|\Delta_E|_E$, whence
+\[
+  |\Delta_E^{\mathrm{new}}|_E \ge (\mu - \varepsilon)|\Delta_E|_E > (\mu - 2\varepsilon)|\Delta_E|_E,
+  \qquad
+  |\Delta_F^{\mathrm{new}}|_F \le (\lambda' + \varepsilon)|\Delta_E|_E < (\lambda' + 2\varepsilon)|\Delta_E|_E.
+\]
+By \eqref{eq:cone-eps}, the cone is forward invariant and $|\Delta_E|_E$ expands by a factor strictly greater than $1$ at every iterate remaining in $U_p$.
+
+Consider the trapped set $T(U_p) := \bigcap_{n=0}^\infty f^{-n}(U_p)$. Two distinct points $x_1, x_2 \in T(U_p)$ cannot have $x_2 - x_1$ in the cone, since iterating $f$ would force unbounded $E$-separation inside the bounded set $U_p$. Therefore every distinct pair in $T(U_p)$ obeys $|\Delta_E|_E < |\Delta_F|_F$: $T(U_p)$ is the graph of a $1$-Lipschitz map from a subset of $F$ into $E$. As a countable intersection of open sets, $T(U_p)$ is Borel, and every $E$-section $\{e \in E : (e, u) \in T(U_p)\}$ ($u \in F$) contains at most one point (hence has $\dim E$-dimensional measure zero). By Fubini's theorem, $T(U_p)$ has three-dimensional Lebesgue measure zero.
+
+The set of all bad equilibria, as a subspace of second-countable $\R^3$, is Lindel\"of, so the open cover $\{U_p : p \utxt{ bad}\}$ admits a countable subcover $\{U_{p_j}\}_{j=1}^\infty$. If $\Phi_{-t} x \to p$ for some bad equilibrium $p$, then $p \in U_{p_j}$ for some $j$, so there exists $T_0 \ge 0$ with $\Phi_{-t} x \in U_{p_j}$ for all $t \ge T_0$. Taking the integer $N := \lceil T_0 \rceil$ gives $f^n(f^N x) = \Phi_{-(N+n)} x \in U_{p_j}$ for every integer $n \ge 0$, whence $f^N x \in T(U_{p_j})$ and $x \in f^{-N}(T(U_{p_j}))$. Thus the entire bad-equilibrium basin is contained in
+\[
+  \mathcal{N} := \bigcup_{j=1}^\infty \bigcup_{N=0}^\infty f^{-N}\bigl(T(U_{p_j})\bigr).
+\]
+Each $f^{-N}$ is a $C^1$ diffeomorphism (locally Lipschitz on a countable compact cover of $\R^3$), hence maps null sets to null sets. Therefore $\mathcal{N}$ has Lebesgue measure zero.
+
+Now fix any $x \in \R^3 \setminus \mathcal{N}$. By Lemmas~\ref{lem:flow} and \ref{lem:rank2}, its backward $\omega$-limit set $K$ contains no bad equilibrium (for if $p \in K$ were bad, then $K = \{p\}$ and $\Phi_{-t} x \to p$, forcing $x \in \mathcal{N}$). Hence $\lambda_{\max}(S(y)) \le m$ for every $y \in K$. By continuity of $y \mapsto \lambda_{\max}(S(y))$, compactness of $K$, and $\dist(z(t), K) \to 0$ (Lemma~\ref{lem:flow}), there exists $t_x \ge 0$ such that
+\[
+  \lambda_{\max}(S(z(s))) \le m + \frac{d}{2} \qquad \utxt{for all } s \ge t_x.
+\]
+For any $t > 0$, apply the Cauchy--Weber formula \eqref{eq:cw} \emph{forward} from $z(t) = \Phi_{-t} x$ to $x = \Phi_t(z(t))$:
+\[
+  \Omega(x) = e^{-kt}\,D\Phi_t(z(t))\,\Omega(z(t)).
+\]
+For any unit vector $\xi_0 \in \R^3$, the transported vector $\xi(\tau) := D\Phi_\tau(z(t))\xi_0$ ($\tau \in [0,t]$) solves $\partial_\tau \xi = DB(\Phi_\tau(z(t)))\xi$, so $\partial_\tau |\xi|^2 = 2\,\xi \cdot S(\Phi_\tau(z(t)))\xi \le 2\,\lambda_{\max}(S(\Phi_\tau(z(t))))|\xi|^2$. Integrating over $\tau \in [0,t]$ and substituting $s = t - \tau$ gives
+\[
+  \|D\Phi_t(z(t))\|_{\mathrm{op}}
+  \le \exp\!\left(\int_0^t \lambda_{\max}(S(z(s)))\,ds\right).
+\]
+Using $k = m + d$, we obtain for all $t \ge t_x$:
+\[
+  |\Omega(x)|
+  \le e^{-kt} \exp\!\left(\int_0^t \lambda_{\max}(S(z(s)))\,ds\right) |\Omega(z(t))|
+  \le C_x\,e^{-dt/2},
+\]
+where
+\[
+  C_x := \sup_{s \ge 0} |\Omega(z(s))|\,\exp\!\left(\int_0^{t_x} \bigl(\lambda_{\max}(S(z(s))) - m - \tfrac{d}{2}\bigr)_+\,ds\right) < \infty.
+\]
+Letting $t \to \infty$ gives $\Omega(x) = 0$ for every $x \in \R^3 \setminus \mathcal{N}$. Since $\mathcal{N}$ has measure zero and $\Omega$ is continuous, $\Omega \equiv 0$ everywhere on $\R^3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:null-basin} and $\dive V = 0$, we have $\Delta V = \nabla(\dive V) - \curl(\curl V) = 0$ in distributions on $\R^3$. Hence every component of $V$ is harmonic on $\R^3$ (by Weyl's lemma, or directly by mollifying $V$ to smooth harmonic functions and passing to the uniform limit in the mean-value property). Differentiating the ball average of a harmonic function in its center and applying the divergence theorem gives, for every $x \in \R^3$ and $R > 0$,
+\[
+  |\partial_i V(x)| \le \frac{3}{R} \sup_{B(x,R)} |V|.
+\]
+For any $\epsilon > 0$, sublinearity \eqref{eq:sublinear} supplies $C_\epsilon < \infty$ with $|V(y)| \le C_\epsilon + \epsilon|y|$ on $\R^3$, whence
+\[
+  \limsup_{R\to\infty} \frac{3}{R}\sup_{B(x,R)} |V| \le 3\epsilon.
+\]
+Letting $\epsilon \downarrow 0$ yields $\nabla V \equiv 0$, so $V$ is constant. Substituting into \eqref{eq:profile} gives $\nabla P = -aV$, hence $P(x) = -a\,V\cdot x + C$ (and conversely every such constant pair solves \eqref{eq:profile}). Finally, a non-zero constant neither tends to zero at infinity nor belongs to $L^{p,\infty}(\R^3)$ for any finite $p > 0$.
+\end{proof}
+
+Liu's vortical linear example \cite[\S 10]{Liu} shows how backward confinement can fail at linear growth. The following example has a line of equilibria and a plane of bounded backward orbits.
+
+\begin{proposition}[Sharp linear-growth control across all $a > b > 0$]\label{prop:linear-control}
+For every $a > b > 0$, let $d = a - b$, $k = a + 2b$, and define
+\[
+  D_0 := \begin{pmatrix} 0 & 1 & 0 \\ 0 & -d & 0 \\ 0 & 0 & k \end{pmatrix},
+  \qquad H_0 := D_0 - b I,
+  \qquad V(x) := H_0 x,
+  \qquad P(x) := -\frac{1}{2}\,x^T\bigl(H_0^2 + (a+b)H_0\bigr)x.
+\]
+Then $\operatorname{tr} H_0 = 0$, $H_0^2 + (a+b)H_0 = \diag(-ab,\, -ab,\, 2(a+b)^2)$ is symmetric, and $(V,P)$ is an exact smooth global solution of \eqref{eq:profile} with non-zero constant vorticity $\Omega = -e_3$ satisfying $D_0 \Omega = k\Omega$. Its equilibria form the bad line $\{x_2 = x_3 = 0\}$, its relative drift head is $h(x) = \frac{1}{2}\bigl((1+d^2)x_2^2 - dk x_3^2\bigr)$, and its backward trajectories obey $\dot{z}_2 = d z_2$, so precisely the plane $\{x_2 = 0\}$ has bounded backward orbits.
+\end{proposition}
+
+\begin{proof}
+Direct matrix computation gives $H_0 = \left(\begin{smallmatrix} -b & 1 & 0 \\ 0 & -a & 0 \\ 0 & 0 & a+b \end{smallmatrix}\right)$, $\operatorname{tr} H_0 = 0$, $B(x) = D_0 x$, and $aV + (B\cdot\nabla)V = H_0(aI + D_0)x = (H_0^2 + (a+b)H_0)x = -\nabla P$. Since $|D_0 x|^2 = (1 + d^2)x_2^2 + k^2 x_3^2$, $P(x) - \frac{ab}{2}|x|^2 = -\bigl((a+b)^2 + \frac{ab}{2}\bigr)x_3^2$, and $\frac{k^2}{2} - (a+b)^2 - \frac{ab}{2} = -\frac{(a-b)(a+2b)}{2} = -\frac{dk}{2}$, we obtain $h(x) = \frac{1}{2}\bigl((1+d^2)x_2^2 - dk\,x_3^2\bigr)$, consistent with $\nabla h = B\times\Omega - dB = (0, (1+d^2)x_2, -dk\,x_3)$. Since $\ker D_0 = \R e_1$ and $\Omega\cdot S_0\Omega = \Omega\cdot D_0\Omega = k > m$ for $S_0 = \frac{1}{2}(D_0 + D_0^T)$, every equilibrium on $\{x_2 = x_3 = 0\}$ is bad; at $(a,b) = (5/9, 4/9)$, $H_0^2 + H_0 = \diag(-20/81, -20/81, 2)$ and $h(x) = \frac{41}{81}x_2^2 - \frac{13}{162}x_3^2$. This exact solution confirms that sublinear growth (compact backward confinement) cannot be discarded in Theorem~\ref{thm:main}.
+\end{proof}
+
+\appendix
+
+\section{Terminal momentum and local energy of an unsteady parent}\label{app:branch2}
+
+For a single parent Navier--Stokes solution $(v,p)$ on $B(1) \times (-1,0)$ with unit viscosity, introduce the Euler cylinders $\Qeu(\rho) := B_\rho \times (-\rho^{9/4}, 0)$, the Type-II cubic concentration functional
+\[
+  \overline{M}^{3,3}_{2,3/4}(v, r) := r^{-3/2}\int_{\Qeu(r)} |v(x,t)|^3\,dx\,dt,
+\]
+and, for some fixed $\rho_0 \in (0,1)$, the Euler-cylinder dissipation Morrey norm
+\[
+  M := \sup_{0 < \rho \le \rho_0} \rho^{-3/4}\int_{\Qeu(\rho)} |\nabla v|^2\,dx\,dt < \infty.
+\]
+We assume the standard suitable-weak integrability up to the terminal time $t = 0$: $v \in L^\infty_t L^2_x \cap L^2_t H^1_x$ and $p \in L^{3/2}_{t,x}$ on interior balls $D \Subset B(1)$ over $(-t_0, 0)$, together with distributional momentum, incompressibility, and the local energy inequality. Then $\partial_t v = \dive(\nabla v - v\otimes v - pI) \in L^1(-t_0,0; W^{-1,3/2}(D))$, so pairings against all $C^\infty_c(D;\R^3)$ tests have absolutely continuous representatives on $(-t_0, 0]$; combined with $v \in L^\infty_t L^2(D)$, this uniquely defines the weakly $L^2_{\mathrm{loc}}$-continuous terminal trace $v(\cdot, 0)$ without any harmonic-gradient ambiguity. Throughout this appendix we fix $q = 12/5$ and use the equivalent Banach Lorentz norm $\|f\|_{L^{q,\infty}(U)} := \sup_{E \subset U,\, 0 < |E| < \infty} |E|^{-1+1/q}\int_E |f|$ (defined uniformly on both bounded balls $U = B_\rho$ and $U = \R^3$), under which inner exhaustion and weak-$L^2$ lower semicontinuity pass a uniform-in-time bound on $(-t_0, 0)$ to the terminal trace with constant one. For the weak compactness argument in Remark~\ref{rem:branch2-scope} we additionally assume the terminal trace bound
+\[
+  K := \sup_{0 < \rho \le 1} \|v(\cdot, 0)\|_{L^{q,\infty}(B_\rho)} < \infty.
+\]
+Write $A_r(y)=r^{5/4}v(ry,0)$. The terminal vanishing condition is
+\[
+  \mathbf{(T3)}\qquad \lim_{r\downarrow0}r^{-1/2}\int_{B_r}|v(x,0)|^2\,dx=0.
+\]
+Since $\|A_r\|_{L^2(B_R)}^2=r^{-1/2}\int_{B_{rR}}|v(x,0)|^2\,dx$, this is equivalent to strong local $L^2$ vanishing for all fixed $R>0$.
+At exponent $4/9$, Open Problem~\textbf{(O1)} of \cite{HackerTypeII} asks whether an unforced suitable weak parent with an isolated first singularity at $(0,0)$, finite $M$ and the uniform Lorentz bound $K_\infty$ of Proposition~\ref{prop:diag-energy}(1) can have the following behavior (cf.\ \cite{CKN,Ser2507}). There is a sequence $r_k\downarrow0$ with $\overline M^{3,3}_{2,3/4}(v,r_k)\ge\varepsilon_0>0$. On one subsequence the $A_{r_k}$ converge weakly in $L^2_{\rm loc}$ to $A\ne0$, and the corresponding space-time zooms converge to an ancient Euler flow with terminal trace $A$. Existence of this ancient limit and agreement of its trace with $A$ are separate requirements. Such an $A$ would imply failure of \textbf{(T3)}.
+
+\begin{proposition}[Parabolic-window parent momentum identity]\label{prop:packet}
+Assume the unforced momentum equation, incompressibility, the weak terminal trace and $M<\infty$ as above. Fix a real divergence-free test field $\psi \in C^\infty_{c,\sigma}(B_\ell;\R^3)$, and set $\psi_r(x) := \psi(x/r)$, $S\psi_r := \frac{1}{2}(\nabla\psi_r + \nabla\psi_r^T)$, $F^\circ := F - \frac{1}{3}(\operatorname{tr} F)I$, and $A_r(y) := r^{5/4} v(ry, 0)$. Define $w(s) := 2(s+1)$ on $[-1,-1/2]$ and $w(s) := 1$ on $[-1/2, 0]$. For all sufficiently small $r > 0$,
+\begin{equation}\label{eq:packet}
+\begin{aligned}
+  \int A_r \cdot \psi
+  &= r^{-7/4}\int v(x,0)\cdot\psi_r(x)\,dx \\
+  &= \underbrace{r^{-7/4}\int_{-r^2}^0 w(t/r^2)\int (v\otimes v)^\circ : S\psi_r\,dx\,dt}_{I_\psi(r)}
+  + O_{\ell,\psi}\bigl(\sqrt{M}\,r^{1/12}\bigr).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Integrate weak momentum against $\psi_r$ on $(s, 0)$ (killing the pressure identically, with convection $+\int v\otimes v : \nabla\psi_r$ and viscosity $-\int \nabla v : \nabla\psi_r$) and average uniformly over $s \in (-r^2, -r^2/2)$. The average of $\mathbf{1}_{s<t}$ equals $w(t/r^2)$, and symmetry plus $\operatorname{tr} S\psi_r = 0$ gives $(v\otimes v)^\circ : S\psi_r$. For small $r$, $B_{\ell r} \times (-r^2, 0) \subset \Qeu(r^{8/9})$ carries dissipation at most $M (r^{8/9})^{3/4} = M r^{2/3}$. Since $\psi_i = \dive(x_i \psi)$ has zero integral, subtracting the ball mean on $B_{\ell r}$ and applying Poincar\'e (unit-ball constant $C_P$) bounds the early average by
+\[
+  r^{-7/4}\,(C_P \ell r)\,\bigl(r^{3/2}\|\psi\|_2\bigr)\,\frac{\sqrt{2}}{r}\,\bigl(\sqrt{M}\,r^{1/3}\bigr)
+  = \sqrt{2}\,C_P \ell \|\psi\|_2 \sqrt{M}\,r^{1/12},
+\]
+while Cauchy--Schwarz bounds the normalized viscous integral by
+\[
+  r^{-7/4}\bigl(\sqrt{M}\,r^{1/3}\bigr)\bigl(r \cdot r^{1/2}\|\nabla\psi\|_2\bigr)
+  = \|\nabla\psi\|_2 \sqrt{M}\,r^{1/12}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[No circular reduction claim; equivalence to \textbf{(T3)} and pulse limitation]\label{rem:branch2-scope}
+Equation \eqref{eq:packet} is weak momentum averaged over $(-r^2, 0)$, not a reduction in difficulty: $I_\psi(r) = O_\psi(K) + O_{\ell,\psi}(\sqrt{M}\,r^{1/12})$ holds for every parent with the terminal bound $K<\infty$, and $I_\psi(r) = o(1)$ for all $\psi \in C^\infty_{c,\sigma}(\R^3)$ is a restatement of weak terminal vanishing $A_r \rightharpoonup 0$. Under strong $L^2_{\mathrm{loc}}$ terminal compactness (every sequence $r_j \downarrow 0$ has a strongly $L^2_{\mathrm{loc}}$-convergent subsequence), $I_\psi(r) = o(1)$ for all such $\psi$ is equivalent to $\mathbf{(T3)}$ ($A_r \to 0$ strongly in $L^2_{\mathrm{loc}}$): any limit $A$ inherits global $\|A\|_{L^{q,\infty}(\R^3)} \le K$ by lower semicontinuity and exhaustion, satisfies $\curl A = 0$ and $\dive A = 0$, hence is harmonic with $|A(y)| \le |B_R|^{-1}\int_{B(y,R)}|A| \le C K R^{-5/4} \to 0$. A separated kinematic pulse family $\sum_i r_i^{-5/4} U(x/r_i) h_1(t/r_i^{9/4})$ (with $c_1 < c_3 < \ell < c_2$, $U = \curl(\eta x_1^2 x_2 e_3)$ where $\eta \in C^\infty_c(\{c_1 < |x| < c_2\})$ equals $1$ on $\{c_3 \le |x| \le \ell\}$, $\psi = \curl(\zeta e_3)$ with $0 \le \zeta \not\equiv 0$ supported in $\{c_3 < |x| < \ell,\ x_1 x_2 > 0\}$ so that $\int U\otimes U : S\psi = -4\int x_1 x_2 \zeta < 0$, $0 \not\equiv h_1 \in C^\infty_c((-2,-1))$, $\theta = r_{i+1}/r_i < \min(c_3/c_2, c_1/\ell, 2^{-4/9})$, and $r_j \le 4^{-4}$ so $w \equiv 1$ on $(-2r_j^{9/4}, -r_j^{9/4})$) satisfies uniform $L^\infty_t L^{q,\infty}_x$, finite $M$, and $v(\cdot,0) \equiv 0$, while giving $I_\psi(r_j) = \|h_1\|_2^2 \int U\otimes U : S\psi \neq 0$; thus it violates \eqref{eq:packet} and shows only that kinematic bounds alone cannot decide momentum compatibility.
+\end{remark}
+
+\begin{proposition}[Diagonal quadratic local-energy inequality and a prescribed swirl comparison]\label{prop:diag-energy}
+In Euler-zoom variables $u_r(y,\tau) := r^{5/4} v(ry, r^{9/4}\tau)$, $p_r(y,\tau) := r^{5/2} p(ry, r^{9/4}\tau)$, $\nu := r^{1/4}$, $T := r^{-1/4}$ ($\nu T = 1$), fix a smooth radially nonincreasing cutoff $0 \le \phi_1 \le 1$ equal to $1$ on $B_1$ and supported in $B_2$, and set $w_T(\tau) := w(\tau/T)$ and $\phi_R(y) := \phi_1(y/R)$ (so $|\Delta\phi_R| \le R^{-2}\|\Delta\phi_1\|_\infty$):
+\begin{enumerate}
+  \item Assume in addition the uniform-in-time Lorentz bound
+  \[
+    K_\infty := \operatorname*{ess\,sup}_{-t_0 < t < 0}\sup_{0 < \rho \le 1}\|v(\cdot,t)\|_{L^{q,\infty}(B_\rho)} < \infty
+  \]
+  (so $K \le K_\infty$ in the fixed Banach Lorentz norm above). For every fixed $R > 0$ and all sufficiently small $r > 0$ (in particular $2R < T^{1/6}$, i.e.\ $r < (2R)^{-24}$), applying the local energy inequality to the nonnegative test $w_T(\tau)\phi_R(y)$ yields
+  \begin{equation}\label{eq:diag-lee}
+    \int |A_r|^2 \phi_R + 2\nu\int_{-T}^0\!\!\int w_T \phi_R |\nabla u_r|^2
+    \le \frac{2}{T}\int_{-T}^{-T/2}\!\!\int |u_r|^2 \phi_R
+    + \nu\int_{-T}^0\!\!\int w_T |u_r|^2 \Delta\phi_R
+    + \mathcal{F}_R(r),
+  \end{equation}
+  where $\mathcal{F}_R(r) := \int_{-T}^0\!\!\int w_T (|u_r|^2 + 2p_r)\,u_r\cdot\nabla\phi_R$. Both non-flux terms on the right of \eqref{eq:diag-lee} are $O_{\phi_1,R,K_\infty,M}(r^{1/12})$ as $r \downarrow 0$; hence along any sequence $r_j \downarrow 0$ with $A_{r_j} \rightharpoonup A$ weakly in $L^2_{\mathrm{loc}}$,
+  \[
+    \int |A|^2 \phi_R \le \liminf_{j\to\infty} \mathcal{F}_R(r_j).
+  \]
+  With this cutoff, positive $\mathcal F_R$ denotes net inward transfer by the energy and pressure flux. If $A\ne0$, take a fixed $R$ with $\int_{B_R}|A|^2>0$. The lower limit of $\mathcal F_R(r_j)$ is then strictly positive. Excluding such a tangent would require further control of this signed term.
+  \item As a kinematic comparison, prescribe $V(y)=g(|y|)Jy$ and $v(x,-s)=s^{-5/9}V(x/s^{4/9})$, where $Jx=e_3\times x$, $s>0$, and $g$ is smooth, equal to $1$ near zero and to $\rho^{-9/4}$ for $\rho>2$. This field has uniform weak-$L^{12/5}$ control, $M=3\int\max(1,|y|)^{-3/4}|\nabla V|^2\,dy<\infty$, and strong local $L^2$ terminal trace $A(x)=|x|^{-9/4}Jx$. For $\psi(y)=\chi(|y|)Jy$ with nonnegative, nonzero $\chi\in C^\infty_c((0,\ell))$, we have $c_\psi:=\int A\cdot\psi>0$ and $I_\psi(r)=0$.
+  Suppose the field satisfies forced momentum
+  \[
+    \partial_t v+\dive(v\otimes v)+\nabla p=\Delta v+\dive\mathcal R
+  \]
+  distributionally, with $\mathcal R$ locally integrable up to $t=0$ and no terminal impulse. Testing gives
+  \[
+    -r^{-7/4}\int_{-r^2}^{0}w(t/r^2)\int\mathcal R:\nabla\psi_r
+     = c_\psi+O_{\ell,\psi}(\sqrt M\,r^{1/12}).
+  \]
+  Here $\mathcal R:\nabla\psi_r=\sum_{ij}\mathcal R_{ij}\partial_j(\psi_r)_i$. This positive limiting pairing rules out unforced momentum for the prescribed space-time field. A parent with the same terminal trace may have a different convective stress before $t=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), take $r$ so small that $B_{2Rr} \Subset D$, $r^2 < t_0$, $r^{8/9} \le \rho_0$, and $2R < T^{1/6}$. Since $\partial_\tau u_r$, $(u_r\cdot\nabla)u_r$, $\nabla p_r$, and $\nu\Delta u_r$ each equal $r^{7/2}$ times the corresponding parent term, $(u_r, p_r)$ is a suitable weak solution with viscosity $\nu$ on $B_{1/r} \times (-t_0 r^{-9/4}, 0)$, with $u_r \in L^\infty_\tau L^2 \cap L^2_\tau H^1 \subset L^{10/3}$ and $p_r \in L^{3/2}$ on $B_{2R} \times (-T, 0)$; in particular $|u_r|^3, |p_r||u_r|, |\nabla u_r|^2 \in L^1$ there. Its local energy inequality gives, for every nonnegative $\Phi \in C^\infty$ with $\spt\Phi(\cdot,\tau) \subset B_{2R}$ and $\Phi = 0$ for $\tau \le -T$, and a.e.\ $\tau_1 \in (-T, 0)$,
+\[
+  \int |u_r(\tau_1)|^2 \Phi(\tau_1) + 2\nu\int_{-T}^{\tau_1}\!\!\int \Phi|\nabla u_r|^2
+  \le \int_{-T}^{\tau_1}\!\!\int \Bigl[|u_r|^2(\partial_\tau\Phi + \nu\Delta\Phi) + (|u_r|^2 + 2p_r)\,u_r\cdot\nabla\Phi\Bigr].
+\]
+Taking $\Phi = w^\epsilon \phi_R$ with smooth nondecreasing $w^\epsilon$ vanishing on $(-\infty, -T+\epsilon]$, $w^\epsilon \to w_T$ uniformly, and $\partial_\tau w^\epsilon \to \partial_\tau w_T = \frac{2}{T}\mathbf{1}_{(-T,-T/2)}$ boundedly a.e., dominated convergence extends this to $\Phi = w_T\phi_R$. Along admissible $\tau_1^{(n)} \uparrow 0$ the right side converges by dominated convergence, the dissipation converges monotonically, and $u_r(\tau_1^{(n)}) \rightharpoonup A_r$ weakly in $L^2(B_{2R})$ by weak terminal continuity; since $u \mapsto \int |u|^2\phi_R$ is convex and strongly continuous, hence weakly lower semicontinuous, and $w_T(0) = 1$, this yields \eqref{eq:diag-lee}.
+
+For the smallness, rescaling gives $\int_{-T}^0\int_{B_{T^{4/9}}} |\nabla u_r|^2 \le r^{-3/4} M r^{2/3} = M T^{1/3}$, since $B_{T^{4/9}}\times(-T,0)$ corresponds exactly to $\Qeu(r^{8/9})$. For $2R < S \le T^{4/9}$, subtracting the instantaneous mean on $B_S$ (magnitude $\le C K_\infty S^{-5/4}$ by scale invariance of $L^{q,\infty}$, $3/q = 5/4$) and applying Poincar\'e yields
+\[
+  \frac{1}{T}\int_{-T}^0\!\!\int_{B_{2R}} |u_r|^2 \le C M S^2 T^{-2/3} + C R^3 K_\infty^2 S^{-5/2}.
+\]
+Setting $S = T^{1/6}$ makes this $O_{R,K_\infty,M}(T^{-1/3} + T^{-5/12}) = O_{R,K_\infty,M}(r^{1/12})$, which bounds the early-time term, and since $\nu T = 1$ and $|\Delta\phi_R| \le R^{-2}\|\Delta\phi_1\|_\infty$, the viscous term obeys $\nu\int_{-T}^0\int w_T |u_r|^2 |\Delta\phi_R| \le R^{-2}\|\Delta\phi_1\|_\infty \cdot \frac{1}{T}\int_{-T}^0\int_{B_{2R}} |u_r|^2 = O_{\phi_1,R,K_\infty,M}(r^{1/12})$. Dropping the nonnegative dissipation and taking a lower limit gives the claim because multiplication by $\sqrt{\phi_R}$ preserves weak $L^2(B_{2R})$ convergence and the squared norm is weakly lower semicontinuous.
+
+For (2), $|v(x,-s)|\le C|x|^{-5/4}$ uniformly in $s$ by the two formulas for $g$ and boundedness on the intervening compact interval. This bound gives the stated Lorentz control. Off the origin $v(x,-s)$ eventually equals $A(x)$, and $|x|^{-5/2}$ is locally integrable, giving strong local $L^2$ convergence by dominated convergence. Changing variables $x = s^{4/9} y$ gives $R^{-3/4}\int_{\Qeu(R)} |\nabla v|^2 = 3\int \max(1,|y|)^{-3/4}|\nabla V|^2\,dy < \infty$ (radial integrand $O(|y|^{-13/4})$). At every instant $v = f(|x|,s) Jx$ obeys $Jx\cdot\nabla f = 0$, so $(v\cdot\nabla)v = f^2 J^2 x$ is everywhere orthogonal to $\psi_r \parallel Jx$, yielding $I_\psi(r) \equiv 0$ by compact integration by parts. Substituting into \eqref{eq:packet} with the added forcing $+\dive\mathcal{R}$ forces the stated non-vanishing defect pairing.
+\end{proof}
+
+\section{Companion exact-rational verification suite}\label{app:suite7}\small
+
+The standalone Python standard-library verifier (schema O1-\allowbreak SUITE7-\allowbreak VERIFICATION-\allowbreak V3, run under \emph{python -I -B} and refusing \emph{-O}/\emph{-OO} with exit code~$2$) independently checks the algebraic identities, scaling exponents, matrix relations, and polynomial fixtures of Theorem~\ref{thm:main}, Proposition~\ref{prop:linear-control}, and Appendix~\ref{app:branch2} using exact rational (\emph{fractions.Fraction}) arithmetic with zero floating-point tolerances. Table~\ref{tab:suite7} summarizes its eight checks, including Checks~7.2b (certifying the polynomial equalities of Proposition~\ref{prop:linear-control}---including the rank-$2$ cofactor witness $\cof(D_0)_{2,1} = -(a+2b)$ and gap identity $k - 3b = a - b$---for all $(a,b)$ on a $3\times 3$ bivariate interpolation grid, while strict positivity follows separately from the domain $a > b > 0$) and~7.7 (zoom scaling, $S = T^{1/6}$ exponents, and pure-swirl orthogonality fixtures for Proposition~\ref{prop:diag-energy}). Both the verifier and its deterministic output (reproduced as canonical LF-delimited UTF-8 bytes by setting the environment variable \emph{SUITE7\_OUT\_JSON} to the target file path; the informational \emph{python\_version} field is excluded from cross-interpreter byte-determinism claims) are supplied as arXiv ancillary files:
+\begin{itemize}\small
+  \item \emph{anc/verify\_o1\_suite7\_v3.py}\newline SHA-256: 476F0C328C96F3E28CA82362CCA0AA1A16CACC3BF6E621A8F6FB13088A967EB6
+  \item \emph{anc/suite7\_v3\_results.json}\newline SHA-256: EB3BAE8BE983FB0098E81452AE8F375E581BF1DE52C87124648C97B152140EA2
+\end{itemize}
+By design, these finite rational checks certify algebra and fixtures only and do not substitute for the analytic limit-set, null-basin, or global PDE proofs above.
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}llp{12.6cm}@{}}
+\toprule
+Check & Verdict & Exact rational coverage and negative controls \\
+\midrule
+7.1 & PASS & \raggedright\let\\\tabularnewline Drift-head identity \eqref{eq:head-id} across $4$ pairs $a > b > 0$ (including $a+b \neq 1$, $50$ solenoidal jets each); unmodified head $H := \frac{1}{2}|V|^2 + P$ has $B\cdot\nabla H$ of both signs; Elgindi-regime sample $(-1/10, 11/10)$ outside scope. \\
+7.2 & PASS & \raggedright\let\\\tabularnewline Proposition~\ref{prop:linear-control} at $(5/9,4/9)$: $H_0 + H_0^2 = \diag(-20/81,-20/81,2)$, zero momentum residual, $\ker D_0 = \R e_1$ (rank-$2$ proof), $\Omega = -e_3$, $\Omega\cdot S_0\Omega = 13/9 > 4/3$, backward $\dot{z}_2 = z_2/9$, constant control. \\
+7.2b & PASS & \raggedright\let\\\tabularnewline Proposition~\ref{prop:linear-control} polynomial equalities on $3\times 3$ grid $a \in \{4, 5, \frac{13}{2}\}$, $b \in \{1, 2, 3\}$ (bidegree $\le (2,2)$ $\Rightarrow$ all $(a,b)$, incl.\ $\cof(D_0)_{2,1} = -(a+2b)$); domain $a > b > 0$ gives positivity; $a+b \to 1$ control caught. \\
+7.3 & PASS & \raggedright\let\\\tabularnewline Exact symbolic $h = \frac{41}{81}x_2^2 - \frac{13}{162}x_3^2$ (zero $x_1$/linear terms); $50$ nonsymmetric invertible matrices verify $D^T\cof(D) = (\det D)I$, Lemma~\ref{lem:head-cw}'s $(De_u)\times(De_v) = \cof(D)(e_u\times e_v)$, and flux transport ($49/49$ with $\det \neq 1$ catch omitted $1/\det D$). \\
+7.4 & PASS & \raggedright\let\\\tabularnewline Similarity Morrey weight (Proposition~\ref{prop:diag-energy}(2)): Tonelli exponent $-2/3$, factor $3$, $R^0$ cancellation, and integrable tail radial exponent $-13/4$. \\
+7.5 & PASS & \raggedright\let\\\tabularnewline Parabolic-window exponents $(8/9)(9/4)=2$, $(8/9)(3/4)=2/3$, both $r^{1/12}$ errors, indicator-ramp $w$ samples, threshold $r \le 1/256$ (plateau check), pulse exponent $0$ (omitting $\nabla$ fails with $+1$). \\
+7.6 & PASS & \raggedright\let\\\tabularnewline Exact polynomial packet on $[1,2]^2 \times [0,1]$: $\curl[(U\cdot\nabla)U]_3 = 4x_1 x_2$, full $=$ deviatoric pointwise, direct and IBP integrals both equal $-1/27783000$. \\
+7.7 & PASS & \raggedright\let\\\tabularnewline Proposition~\ref{prop:diag-energy} zoom scaling ($\nu T = 1$, $\Qeu(r^{8/9})$, $M T^{1/3}$, $S = T^{1/6} \Rightarrow T^{-1/3}, T^{-5/12}$; $S = T^{1/3}$ non-decay control); radial fixture $f = 1+|x|^2$ gives $(v\cdot\nabla)v \perp Jx$ and non-radial fixture $f = 1+x_1$ fails (general radial case proved via $Jx\cdot\nabla f = 0$ in Appendix~\ref{app:branch2}). \\
+\bottomrule
+\end{tabular}
+\caption{Summary of deterministic exact-rational checks in \emph{anc/verify\_o1\_suite7\_v3.py} (verdict: SUITE\_7\_V3\_PASS).}\label{tab:suite7}
+\end{table}
+
+\section*{Declarations}
+\paragraph{Funding and contributions.}
+I personally funded this research for Null Limit Co. and directed the testing and review of the results reported here.
+\paragraph{AI assistance.}
+I used OpenAI and Anthropic models to check the mathematical arguments and verification supplement, and Google Antigravity to coordinate reviews of an earlier draft. I used OpenAI tools to help prepare the manuscript.
+
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{CKN} L.~Caffarelli, R.~Kohn, and L.~Nirenberg, Partial regularity of suitable weak solutions of the Navier--Stokes equations, \emph{Comm.\ Pure Appl.\ Math.} \textbf{35} (1982), 771--831.
+\bibitem{Chae07} D.~Chae, Nonexistence of self-similar singularities for the 3D incompressible Euler equations, \emph{Comm.\ Math.\ Phys.} \textbf{273} (2007), 203--215 (arXiv:math/0601060).
+\bibitem{CS13} D.~Chae and R.~Shvydkoy, On formation of a locally self-similar collapse in the incompressible Euler equations, \emph{Arch.\ Ration.\ Mech.\ Anal.} \textbf{209} (2013), 999--1017 (arXiv:1201.6009).
+\bibitem{CT14} D.~Chae and T.-P.~Tsai, On discretely self-similar solutions of the Euler equations, \emph{Math.\ Res.\ Lett.} \textbf{21} (2014), no.~3, 437--447 (arXiv:1304.7414).
+\bibitem{CIV26a} P.~Constantin, M.~Ignatova, and V.~Vicol, On putative self-similarity for incompressible 3D Euler, preprint (2026), arXiv:2602.17570v3.
+\bibitem{CIV26b} P.~Constantin, M.~Ignatova, and V.~Vicol, Regularity for axisymmetric Navier--Stokes with an Euler length, preprint (2026), arXiv:2609.20762v2.
+\bibitem{Elg21} T.~M.~Elgindi, Finite-time singularity formation for $C^{1,\alpha}$ solutions to the incompressible Euler equations on $\mathbb{R}^3$, \emph{Ann.\ of Math.\ (2)} \textbf{194} (2021), no.~3, 647--727 (arXiv:1904.04795).
+\bibitem{Liu} Dylan Z.~Liu, A Liouville theorem below the half-scaling exponent for three-dimensional Euler profiles, Zenodo, version~1, publication date 21 November 2023, record created 19 October 2026, DOI: \href{https://doi.org/10.5281/zenodo.23461703}{10.5281/zenodo.23461703}.
+\bibitem{Ser2507} G.~Seregin, A note on certain scenarios of Type~II blowups of suitable weak solutions to the Navier--Stokes equations, preprint (2025, version~2 revised 3 January 2026), arXiv:2507.08733v2.
+\bibitem{HackerTypeII} B.~Hacker, Pressure-free and second-derivative-free non-axisymmetric Type-II Navier--Stokes exclusion at the 4/9 frontier, Null Limit Co preprint (2026), \href{https://github.com/mrsigx/ns-type-ii-4-9/releases/tag/v1.0.0}{version~1.0.0}.
+\end{thebibliography}
+
+\end{document}
