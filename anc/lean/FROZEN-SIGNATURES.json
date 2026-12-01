@@ -1,0 +1,604 @@
+{
+  "schema": "nl-c1-euler-frozen-signatures/1",
+  "source_blueprint": "loop-pkg/D1.md",
+  "source_blueprint_sha256": "6873c075ac41e14f42a989f92d90f9a92c86d6d585d8ee0f4d5fd74529097fec",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "core_definition_pins": {
+    "C1EulerLiouville/Defs.lean": "7c841d150db0e43f32c9a9344626e5fb95b3af953ed6cb3ad460f564cd4cdecd",
+    "C1EulerLiouville/AnalyticBridge.lean": "f604075654b0146d297321bfa0ec9088b48388ac2198905b31cad31a69ad449b"
+  },
+  "counts": {
+    "M1": 33,
+    "M2_cumulative": 37,
+    "M3_cumulative": 42
+  },
+  "exports": [
+    {
+      "index": 1,
+      "milestone": "M1",
+      "name": "radialAtTop_eq_cocompact",
+      "binders": "",
+      "arg_names": [],
+      "type": "radialAtTop = Filter.cocompact Vec3"
+    },
+    {
+      "index": 2,
+      "milestone": "M1",
+      "name": "sublinear_iff_forall_eps",
+      "binders": "{V : Vec3 → Vec3}",
+      "arg_names": [
+        "V"
+      ],
+      "type": "Sublinear V ↔ ∀ ε : ℝ, 0 < ε → ∃ R : ℝ, 0 < R ∧ ∀ x : Vec3, R ≤ ‖x‖ → ‖V x‖ ≤ ε * ‖x‖"
+    },
+    {
+      "index": 3,
+      "milestone": "M1",
+      "name": "sublinear_iff_tendsto_div_norm",
+      "binders": "{V : Vec3 → Vec3}",
+      "arg_names": [
+        "V"
+      ],
+      "type": "Sublinear V ↔ Filter.Tendsto (fun x : Vec3 => ‖V x‖ / ‖x‖) radialAtTop (nhds 0)"
+    },
+    {
+      "index": 4,
+      "milestone": "M1",
+      "name": "inLorentzWeak_iff_nonstrict",
+      "binders": "{p : ℝ} (hp : 0 < p) {V : Vec3 → Vec3}",
+      "arg_names": [
+        "p",
+        "hp",
+        "V"
+      ],
+      "type": "InLorentzWeak p V ↔ ∃ C : ℝ, 0 ≤ C ∧ ∀ t : ℝ, 0 < t →\n    MeasureTheory.volume {x : Vec3 | t ≤ ‖V x‖} ≤ ENNReal.ofReal (C / t ^ p)"
+    },
+    {
+      "index": 5,
+      "milestone": "M1",
+      "name": "isBadEquilibrium_iff_max_eig",
+      "binders": "{b : ℝ} {V : Vec3 → Vec3} {p : Vec3}",
+      "arg_names": [
+        "b",
+        "V",
+        "p"
+      ],
+      "type": "IsBadEquilibrium b V p ↔ drift b V p = 0 ∧\n    ∃ i : Fin 3, 3 * b < (isHermitian_symPart (jac (drift b V) p)).eigenvalues i"
+    },
+    {
+      "index": 6,
+      "milestone": "M1",
+      "name": "axialVec_eq_zero_iff_symmetric",
+      "binders": "(A : Mat3)",
+      "arg_names": [
+        "A"
+      ],
+      "type": "axialVec A = 0 ↔ A = Aᵀ"
+    },
+    {
+      "index": 7,
+      "milestone": "M1",
+      "name": "axialVec_jac_drift",
+      "binders": "(b : ℝ) (V : Vec3 → Vec3) (p : Vec3)",
+      "arg_names": [
+        "b",
+        "V",
+        "p"
+      ],
+      "type": "axialVec (jac (drift b V) p) = curl3 V p"
+    },
+    {
+      "index": 8,
+      "milestone": "M1",
+      "name": "flow_eq_self_of_drift_eq_zero",
+      "binders": "{B : Vec3 → Vec3} (hB : ContDiff ℝ 1 B) (flow : CompleteC1Flow B) {p : Vec3} (hp : B p = 0)",
+      "arg_names": [
+        "B",
+        "hB",
+        "flow",
+        "p",
+        "hp"
+      ],
+      "type": "∀ t : ℝ, flow.Φ t p = p"
+    },
+    {
+      "index": 9,
+      "milestone": "M1",
+      "name": "fderiv_flow_neg_one_at_eq_exp",
+      "binders": "{B : Vec3 → Vec3} (hB : ContDiff ℝ 1 B) (flow : CompleteC1Flow B) {p : Vec3} (hp : B p = 0)",
+      "arg_names": [
+        "B",
+        "hB",
+        "flow",
+        "p",
+        "hp"
+      ],
+      "type": "fderiv ℝ (flow.Φ (-1)) p = NormedSpace.exp (-(fderiv ℝ B p))"
+    },
+    {
+      "index": 10,
+      "milestone": "M1",
+      "name": "drift_jac_curl_at_eq",
+      "binders": "{a b : ℝ} {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hV : ContDiff ℝ 1 V) (flow : CompleteC1Flow (drift b V)) (hcw : C1CauchyWeber a b V P flow) {p : Vec3} (hp : drift b V p = 0)",
+      "arg_names": [
+        "a",
+        "b",
+        "V",
+        "P",
+        "hV",
+        "flow",
+        "hcw",
+        "p",
+        "hp"
+      ],
+      "type": "(fderiv ℝ (drift b V) p) (curl3 V p) = (a + 2 * b) • curl3 V p"
+    },
+    {
+      "index": 11,
+      "milestone": "M1",
+      "name": "drift_head_grad_with_residual",
+      "binders": "{a b : ℝ} {V : Vec3 → Vec3} {P : Vec3 → ℝ} {x : Vec3} (hV : DifferentiableAt ℝ V x) (hP : DifferentiableAt ℝ P x)",
+      "arg_names": [
+        "a",
+        "b",
+        "V",
+        "P",
+        "x",
+        "hV",
+        "hP"
+      ],
+      "type": "grad3 (driftHead a b V P) x =\n      cross3 (drift b V x) (curl3 V x) - (a - b) • drift b V x + momRes a b V P x"
+    },
+    {
+      "index": 12,
+      "milestone": "M1",
+      "name": "drift_head_gradient_identity",
+      "binders": "{a b : ℝ} {V : Vec3 → Vec3} {P : Vec3 → ℝ} {x : Vec3} (hV : DifferentiableAt ℝ V x) (hP : DifferentiableAt ℝ P x) (hmom : momRes a b V P x = 0)",
+      "arg_names": [
+        "a",
+        "b",
+        "V",
+        "P",
+        "x",
+        "hV",
+        "hP",
+        "hmom"
+      ],
+      "type": "grad3 (driftHead a b V P) x = cross3 (drift b V x) (curl3 V x) - (a - b) • drift b V x ∧\n    ⟪drift b V x, grad3 (driftHead a b V P) x⟫_ℝ = -(a - b) * ‖drift b V x‖ ^ 2"
+    },
+    {
+      "index": 13,
+      "milestone": "M1",
+      "name": "liu_normalization_equiv",
+      "binders": "{a b : ℝ} (hc : 0 < a + b) (V : Vec3 → Vec3) (P : Vec3 → ℝ)",
+      "arg_names": [
+        "a",
+        "b",
+        "hc",
+        "V",
+        "P"
+      ],
+      "type": "((b < a ∧ 0 < b) ↔ (0 < b / (a + b) ∧ b / (a + b) < (1 / 2 : ℝ))) ∧\n    (ProfileSolution a b V P ↔\n      LiuNormalizedSolution (b / (a + b)) ((a + b)⁻¹ • V) (((a + b) ^ 2)⁻¹ • P))"
+    },
+    {
+      "index": 14,
+      "milestone": "M1",
+      "name": "unmodified_head_counterexample",
+      "binders": "",
+      "arg_names": [],
+      "type": "∃ (V : Vec3 → Vec3) (P : Vec3 → ℝ) (x_pos x_neg : Vec3),\n      ProfileSolution (5 / 9 : ℝ) (4 / 9 : ℝ) V P ∧\n      0 < ⟪drift (4 / 9 : ℝ) V x_pos, grad3 (unmodifiedHead V P) x_pos⟫_ℝ ∧\n      ⟪drift (4 / 9 : ℝ) V x_neg, grad3 (unmodifiedHead V P) x_neg⟫_ℝ < 0"
+    },
+    {
+      "index": 15,
+      "milestone": "M1",
+      "name": "elgindi_outside_scope",
+      "binders": "",
+      "arg_names": [],
+      "type": "((-1 / 10 : ℝ) + (11 / 10 : ℝ) = 1) ∧\n    ((-1 / 10 : ℝ) - (11 / 10 : ℝ) = -(6 / 5 : ℝ)) ∧\n    ¬((0 : ℝ) < (11 / 10 : ℝ) ∧ (11 / 10 : ℝ) < (-1 / 10 : ℝ))"
+    },
+    {
+      "index": 16,
+      "milestone": "M1",
+      "name": "linear_control_all_ab",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab"
+      ],
+      "type": "Matrix.trace (H0_lin a b) = 0 ∧\n    (H0_lin a b ^ 2 + (a + b) • H0_lin a b =\n      Matrix.diagonal ![-a * b, -a * b, 2 * (a + b) ^ 2]) ∧\n    ProfileSolution a b (V_lin a b) (P_lin a b) ∧\n    (∀ x : Vec3, curl3 (V_lin a b) x = -e3) ∧\n    (D0_lin a b *ᵥ toFun3 (-e3) = (a + 2 * b) • toFun3 (-e3)) ∧\n    (∀ p : Vec3, drift b (V_lin a b) p = 0 ↔ p 1 = 0 ∧ p 2 = 0) ∧\n    (∀ p : Vec3, drift b (V_lin a b) p = 0 → IsBadEquilibrium b (V_lin a b) p) ∧\n    cof3 (D0_lin a b) 1 0 = -(a + 2 * b) ∧\n    (∀ x : Vec3, driftHead a b (V_lin a b) (P_lin a b) x =\n      (1 / 2 : ℝ) * ((1 + (a - b) ^ 2) * (x 1) ^ 2 - (a - b) * (a + 2 * b) * (x 2) ^ 2))"
+    },
+    {
+      "index": 17,
+      "milestone": "M1",
+      "name": "linear_control_bounded_backward_iff",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) (x : Vec3)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "x"
+      ],
+      "type": "z_lin a b x 0 = x ∧\n    (∀ t : ℝ, HasDerivAt (z_lin a b x) (-drift b (V_lin a b) (z_lin a b x t)) t) ∧\n    (∀ flow : CompleteC1Flow (drift b (V_lin a b)), ∀ t : ℝ, backwardOrbit flow x t = z_lin a b x t) ∧\n    (Bornology.IsBounded (z_lin a b x '' Set.Ici 0) ↔ x 1 = 0)"
+    },
+    {
+      "index": 18,
+      "milestone": "M1",
+      "name": "linear_control_5_9_4_9",
+      "binders": "",
+      "arg_names": [],
+      "type": "ProfileSolution (5 / 9 : ℝ) (4 / 9 : ℝ) (V_lin (5 / 9) (4 / 9)) (P_lin (5 / 9) (4 / 9)) ∧\n    (H0_lin (5 / 9) (4 / 9) ^ 2 + H0_lin (5 / 9) (4 / 9) =\n      Matrix.diagonal ![-(20 / 81 : ℝ), -(20 / 81 : ℝ), 2]) ∧\n    cof3 (D0_lin (5 / 9) (4 / 9)) 1 0 = -(13 / 9 : ℝ) ∧\n    (∀ x : Vec3, driftHead (5 / 9) (4 / 9) (V_lin (5 / 9) (4 / 9)) (P_lin (5 / 9) (4 / 9)) x =\n      (1 / 2 : ℝ) * ((82 / 81 : ℝ) * (x 1) ^ 2 - (13 / 81 : ℝ) * (x 2) ^ 2))"
+    },
+    {
+      "index": 19,
+      "milestone": "M1",
+      "name": "cofactor_transpose_and_cross",
+      "binders": "(D : Mat3) (u v : Vec3)",
+      "arg_names": [
+        "D",
+        "u",
+        "v"
+      ],
+      "type": "Dᵀ * cof3 D = (Matrix.det D) • (1 : Mat3) ∧\n    cross3 (ofFun3 (D *ᵥ toFun3 u)) (ofFun3 (D *ᵥ toFun3 v)) =\n      ofFun3 (cof3 D *ᵥ toFun3 (cross3 u v))"
+    },
+    {
+      "index": 20,
+      "milestone": "M1",
+      "name": "suite7_check_7_1_universal",
+      "binders": "",
+      "arg_names": [],
+      "type": "((5 / 9 : ℝ) - (4 / 9 : ℝ) = (1 / 9 : ℝ)) ∧\n    (3 * (4 / 9 : ℝ) = (4 / 3 : ℝ)) ∧\n    ((5 / 9 : ℝ) + 2 * (4 / 9 : ℝ) = (13 / 9 : ℝ)) ∧\n    ((5 / 9 : ℝ) + (4 / 9 : ℝ) = 1) ∧\n    ((4 / 9 : ℝ) / ((5 / 9 : ℝ) + (4 / 9 : ℝ)) = (4 / 9 : ℝ))"
+    },
+    {
+      "index": 21,
+      "milestone": "M1",
+      "name": "suite7_check_7_2_universal",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab"
+      ],
+      "type": "Matrix.trace (H0_lin a b) = 0 ∧\n    (H0_lin a b ^ 2 + (a + b) • H0_lin a b).IsSymm"
+    },
+    {
+      "index": 22,
+      "milestone": "M1",
+      "name": "suite7_check_7_2_concrete_5_9_4_9",
+      "binders": "",
+      "arg_names": [],
+      "type": "cof3 (D0_lin (5 / 9) (4 / 9)) 1 0 = -(13 / 9 : ℝ) ∧\n    (∀ x : Vec3, curl3 (V_lin (5 / 9) (4 / 9)) x = -e3)"
+    },
+    {
+      "index": 23,
+      "milestone": "M1",
+      "name": "suite7_check_7_2b_universal_and_concrete",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab"
+      ],
+      "type": "cof3 (D0_lin a b) 1 0 = -(a + 2 * b) ∧\n    cof3 (D0_lin (5 / 9) (4 / 9)) 1 0 = -(13 / 9 : ℝ)"
+    },
+    {
+      "index": 24,
+      "milestone": "M1",
+      "name": "suite7_check_7_3_cofactor_and_neg_control",
+      "binders": "",
+      "arg_names": [],
+      "type": "(∀ (D : Mat3) (u v : Vec3), Dᵀ * cof3 D = (Matrix.det D) • (1 : Mat3) ∧\n      cross3 (ofFun3 (D *ᵥ toFun3 u)) (ofFun3 (D *ᵥ toFun3 v)) =\n        ofFun3 (cof3 D *ᵥ toFun3 (cross3 u v))) ∧\n    Matrix.det ((2 : ℝ) • (1 : Mat3)) = 8 ∧\n    cof3 ((2 : ℝ) • (1 : Mat3)) ≠ (((2 : ℝ) • (1 : Mat3))⁻¹)ᵀ"
+    },
+    {
+      "index": 25,
+      "milestone": "M1",
+      "name": "backward_confinement_and_omega_limit",
+      "binders": "{b : ℝ} (hb : 0 < b) {V : Vec3 → Vec3} (hV : ContDiff ℝ 1 V) (hsub : Sublinear V) (flow : CompleteC1Flow (drift b V))",
+      "arg_names": [
+        "b",
+        "hb",
+        "V",
+        "hV",
+        "hsub",
+        "flow"
+      ],
+      "type": "∃ R₀ : ℝ, 0 < R₀ ∧ ∀ x : Vec3,\n      (∃ T : ℝ, 0 ≤ T ∧ ∀ t : ℝ, T ≤ t → backwardOrbit flow x t ∈ Metric.closedBall 0 R₀) ∧\n      (backwardOmegaLimitSet flow x).Nonempty ∧\n      IsCompact (backwardOmegaLimitSet flow x) ∧\n      IsConnected (backwardOmegaLimitSet flow x) ∧\n      Filter.Tendsto (fun t => Metric.infDist (backwardOrbit flow x t) (backwardOmegaLimitSet flow x))\n        Filter.atTop (nhds 0)"
+    },
+    {
+      "index": 26,
+      "milestone": "M1",
+      "name": "drift_head_monotone_and_limit_eq",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (hsub : Sublinear V) (flow : CompleteC1Flow (drift b V)) (x : Vec3)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "hsub",
+        "flow",
+        "x"
+      ],
+      "type": "∃ L : ℝ,\n      Monotone (fun t => driftHead a b V P (backwardOrbit flow x t)) ∧\n      (∀ t : ℝ, 0 ≤ t → HasDerivAt (fun s => driftHead a b V P (backwardOrbit flow x s))\n        ((a - b) * ‖drift b V (backwardOrbit flow x t)‖ ^ 2) t) ∧\n      Filter.Tendsto (fun t => driftHead a b V P (backwardOrbit flow x t)) Filter.atTop (nhds L) ∧\n      Filter.Tendsto (fun t => drift b V (backwardOrbit flow x t)) Filter.atTop (nhds 0) ∧\n      ∀ y ∈ backwardOmegaLimitSet flow x, drift b V y = 0 ∧ driftHead a b V P y = L"
+    },
+    {
+      "index": 27,
+      "milestone": "M1",
+      "name": "bad_matrix_neg_real_part_eigenvalue",
+      "binders": "{m k : ℝ} {A : Mat3} (hm : 0 < m) (hk : m < k) (htr : Matrix.trace A = m) (hbad : ∃ v : Vec3, v ≠ 0 ∧ m * ‖v‖ ^ 2 < ⟪v, ofFun3 (symPart A *ᵥ toFun3 v)⟫_ℝ) (heig : A *ᵥ toFun3 (axialVec A) = k • toFun3 (axialVec A))",
+      "arg_names": [
+        "m",
+        "k",
+        "A",
+        "hm",
+        "hk",
+        "htr",
+        "hbad",
+        "heig"
+      ],
+      "type": "∃ μ : ℂ, ((A.charpoly).map (algebraMap ℝ ℂ)).IsRoot μ ∧ μ.re < 0"
+    },
+    {
+      "index": 28,
+      "milestone": "M1",
+      "name": "bad_matrix_rank2_and_simple_zero",
+      "binders": "{m k : ℝ} {A : Mat3} (hm : 0 < m) (hk : m < k) (htr : Matrix.trace A = m) (hbad : ∃ v : Vec3, v ≠ 0 ∧ m * ‖v‖ ^ 2 < ⟪v, ofFun3 (symPart A *ᵥ toFun3 v)⟫_ℝ) (heig : A *ᵥ toFun3 (axialVec A) = k • toFun3 (axialVec A)) (hdet : Matrix.det A = 0)",
+      "arg_names": [
+        "m",
+        "k",
+        "A",
+        "hm",
+        "hk",
+        "htr",
+        "hbad",
+        "heig",
+        "hdet"
+      ],
+      "type": "Matrix.rank A = 2 ∧ Polynomial.rootMultiplicity 0 (A.charpoly) = 1"
+    },
+    {
+      "index": 29,
+      "milestone": "M1",
+      "name": "bad_eq_neg_real_part_eigenvalue",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (flow : CompleteC1Flow (drift b V)) (hcw : C1CauchyWeber a b V P flow) {p : Vec3} (hp : IsBadEquilibrium b V p)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "flow",
+        "hcw",
+        "p",
+        "hp"
+      ],
+      "type": "∃ μ : ℂ, (((jac (drift b V) p).charpoly).map (algebraMap ℝ ℂ)).IsRoot μ ∧ μ.re < 0"
+    },
+    {
+      "index": 30,
+      "milestone": "M1",
+      "name": "bad_eq_rank2_and_simple_zero",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (flow : CompleteC1Flow (drift b V)) (hcw : C1CauchyWeber a b V P flow) {p : Vec3} (hp : IsBadEquilibrium b V p) (hdet : Matrix.det (jac (drift b V) p) = 0)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "flow",
+        "hcw",
+        "p",
+        "hp",
+        "hdet"
+      ],
+      "type": "Matrix.rank (jac (drift b V) p) = 2 ∧ Polynomial.rootMultiplicity 0 ((jac (drift b V) p).charpoly) = 1"
+    },
+    {
+      "index": 31,
+      "milestone": "M1",
+      "name": "bad_basin_measure_zero_and_curl_zero",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (hsub : Sublinear V) (flow : CompleteC1Flow (drift b V)) (hcw : C1CauchyWeber a b V P flow) (hm2 : M2PendingHypotheses b V flow)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "hsub",
+        "flow",
+        "hcw",
+        "hm2"
+      ],
+      "type": "MeasureTheory.volume (BadBasin V flow) = 0 ∧ ∀ x : Vec3, curl3 V x = 0"
+    },
+    {
+      "index": 32,
+      "milestone": "M1",
+      "name": "euler_c1_liouville_m1",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (hsub : Sublinear V) (bridge : PaperAnalyticBridge a b V P) (hm2 : M2PendingHypotheses b V bridge.flow)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "hsub",
+        "bridge",
+        "hm2"
+      ],
+      "type": "(∃ (v : Vec3) (C : ℝ), ∀ x : Vec3, V x = v ∧ P x = -a * ⟪v, x⟫_ℝ + C) ∧\n    (Filter.Tendsto V radialAtTop (nhds 0) → ∀ x : Vec3, V x = 0) ∧\n    ((∃ p : ℝ, 0 < p ∧ InLorentzWeak p V) → ∀ x : Vec3, V x = 0)"
+    },
+    {
+      "index": 33,
+      "milestone": "M1",
+      "name": "spin1_tail_exclusion_m1",
+      "binders": "{V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution (5 / 9 : ℝ) (4 / 9 : ℝ) V P) (htail : HasSpinOneTail V) (bridge : PaperAnalyticBridge (5 / 9 : ℝ) (4 / 9 : ℝ) V P) (hm2 : M2PendingHypotheses (4 / 9 : ℝ) V bridge.flow)",
+      "arg_names": [
+        "V",
+        "P",
+        "hsol",
+        "htail",
+        "bridge",
+        "hm2"
+      ],
+      "type": "False"
+    },
+    {
+      "index": 34,
+      "milestone": "M2",
+      "name": "rank2_singleton_discharge",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (hsub : Sublinear V) (flow : CompleteC1Flow (drift b V)) (hcw : C1CauchyWeber a b V P flow)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "hsub",
+        "flow",
+        "hcw"
+      ],
+      "type": "Rank2SingletonHypothesis b V flow"
+    },
+    {
+      "index": 35,
+      "milestone": "M2",
+      "name": "adapted_splitting_discharge",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (flow : CompleteC1Flow (drift b V)) (hcw : C1CauchyWeber a b V P flow) {p : Vec3} (hp : IsBadEquilibrium b V p)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "flow",
+        "hcw",
+        "p",
+        "hp"
+      ],
+      "type": "AdaptedSplitting (fderiv ℝ (flow.Φ (-1)) p)"
+    },
+    {
+      "index": 36,
+      "milestone": "M2",
+      "name": "euler_c1_liouville_m2",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (hsub : Sublinear V) (bridge : PaperAnalyticBridge a b V P)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "hsub",
+        "bridge"
+      ],
+      "type": "(∃ (v : Vec3) (C : ℝ), ∀ x : Vec3, V x = v ∧ P x = -a * ⟪v, x⟫_ℝ + C) ∧\n    (Filter.Tendsto V radialAtTop (nhds 0) → ∀ x : Vec3, V x = 0) ∧\n    ((∃ p : ℝ, 0 < p ∧ InLorentzWeak p V) → ∀ x : Vec3, V x = 0)"
+    },
+    {
+      "index": 37,
+      "milestone": "M2",
+      "name": "spin1_tail_exclusion_m2",
+      "binders": "{V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution (5 / 9 : ℝ) (4 / 9 : ℝ) V P) (htail : HasSpinOneTail V) (bridge : PaperAnalyticBridge (5 / 9 : ℝ) (4 / 9 : ℝ) V P)",
+      "arg_names": [
+        "V",
+        "P",
+        "hsol",
+        "htail",
+        "bridge"
+      ],
+      "type": "False"
+    },
+    {
+      "index": 38,
+      "milestone": "M3",
+      "name": "build_complete_c1_flow",
+      "binders": "{b : ℝ} (hb : 0 < b) {V : Vec3 → Vec3} (hV : ContDiff ℝ 1 V) (hsub : Sublinear V)",
+      "arg_names": [
+        "b",
+        "hb",
+        "V",
+        "hV",
+        "hsub"
+      ],
+      "type": "CompleteC1Flow (drift b V)"
+    },
+    {
+      "index": 39,
+      "milestone": "M3",
+      "name": "build_c1_cauchy_weber",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (flow : CompleteC1Flow (drift b V))",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "flow"
+      ],
+      "type": "C1CauchyWeber a b V P flow"
+    },
+    {
+      "index": 40,
+      "milestone": "M3",
+      "name": "build_harmonic_gradient_bound",
+      "binders": "(V : Vec3 → Vec3)",
+      "arg_names": [
+        "V"
+      ],
+      "type": "HarmonicGradientBound V"
+    },
+    {
+      "index": 41,
+      "milestone": "M3",
+      "name": "euler_c1_liouville",
+      "binders": "{a b : ℝ} (hb : 0 < b) (hab : b < a) {V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution a b V P) (hsub : Sublinear V)",
+      "arg_names": [
+        "a",
+        "b",
+        "hb",
+        "hab",
+        "V",
+        "P",
+        "hsol",
+        "hsub"
+      ],
+      "type": "(∃ (v : Vec3) (C : ℝ), ∀ x : Vec3, V x = v ∧ P x = -a * ⟪v, x⟫_ℝ + C) ∧\n    (Filter.Tendsto V radialAtTop (nhds 0) → ∀ x : Vec3, V x = 0) ∧\n    ((∃ p : ℝ, 0 < p ∧ InLorentzWeak p V) → ∀ x : Vec3, V x = 0)"
+    },
+    {
+      "index": 42,
+      "milestone": "M3",
+      "name": "spin1_tail_exclusion",
+      "binders": "{V : Vec3 → Vec3} {P : Vec3 → ℝ} (hsol : ProfileSolution (5 / 9 : ℝ) (4 / 9 : ℝ) V P) (htail : HasSpinOneTail V)",
+      "arg_names": [
+        "V",
+        "P",
+        "hsol",
+        "htail"
+      ],
+      "type": "False"
+    }
+  ]
+}

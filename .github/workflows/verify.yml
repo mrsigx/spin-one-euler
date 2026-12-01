@@ -1,0 +1,88 @@
+name: Verification Suite & Lean 4 Kernel Replay
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  suite7-and-archive:
+    name: Checksums, ZIP parity & Suite 7 v3
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify SHA256SUMS and archive byte parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B - <<'PY'
+          import json, subprocess, sys, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("paper-source.zip", "r") as zf:
+              assert zf.testzip() is None
+              names = sorted(zf.namelist())
+              assert len(names) == 49, f"Expected 49 members, got {len(names)}"
+              for n in names:
+                  assert Path(n).read_bytes() == zf.read(n), f"Mismatch between repo and ZIP on {n}"
+          print("ZIP byte parity verified across all 49 members.")
+          PY
+      - name: Run Suite 7 v3 exact-rational checks and -O/-OO refusal tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          SUITE7_OUT_JSON=/tmp/repro_suite7.json python3 -I -B anc/verify_o1_suite7_v3.py
+          python3 -I -B - <<'PY'
+          import json
+          from pathlib import Path
+          a = json.loads(Path("/tmp/repro_suite7.json").read_text(encoding="utf-8"))
+          b = json.loads(Path("anc/suite7_v3_results.json").read_text(encoding="utf-8"))
+          assert {k: v for k, v in a.items() if k != "python_version"} == {k: v for k, v in b.items() if k != "python_version"}
+          PY
+          set +e
+          python3 -I -B -O anc/verify_o1_suite7_v3.py >/dev/null 2>&1; rc1=$?
+          python3 -I -B -OO anc/verify_o1_suite7_v3.py >/dev/null 2>&1; rc2=$?
+          python3 -I -B -O anc/lean/verify_lean.py >/dev/null 2>&1; rc3=$?
+          python3 -I -B -OO anc/lean/verify_lean.py >/dev/null 2>&1; rc4=$?
+          set -e
+          [[ "$rc1" -eq 2 && "$rc2" -eq 2 && "$rc3" -eq 2 && "$rc4" -eq 2 ]]
+
+  lean4-kernel-replay:
+    name: Lean 4.33.1 build, axioms & leanchecker
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache elan toolchain and Mathlib packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.elan
+            anc/lean/.lake/packages
+          key: lean-${{ runner.os }}-${{ hashFiles('anc/lean/lean-toolchain', 'anc/lean/lake-manifest.json') }}
+      - name: Install elan and Lean 4.33.1 toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -x "$HOME/.elan/bin/elan" ]]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat anc/lean/lean-toolchain | tr -d '[:space:]')"
+      - name: Fetch precompiled Mathlib cache and run verify_lean.py
+        working-directory: anc/lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .lake/build
+          lake exe cache get
+          LEAN_NUM_THREADS=4 python3 -I -B verify_lean.py
