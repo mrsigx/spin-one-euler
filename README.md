@@ -7,6 +7,8 @@ Public preprint, December 1, 2026. Version 1.1.0 (prior release: [v1.0.0](https:
 
 [Read the paper (PDF)](paper.pdf) · [Download the source, Lean 4 formalization, and checker (ZIP)](paper-source.zip) · [Null Limit publication](https://nulllimit.co/publications/spin-one-euler/)
 
+This is a research preprint. Lean checks the stated stationary Euler formalization in Sections 1–4; the unsteady Navier–Stokes parent results in Appendix A are not formalized in Lean. The automated checks are not an independent referee report on the full paper.
+
 ## Result
 
 This companion studies a rotating velocity tail. It asks whether the tail can belong to a stationary Euler profile and what an unsteady Navier–Stokes parent would have to supply near terminal time.
@@ -39,7 +41,11 @@ From the repository root or extracted `paper-source.zip`, run with Python 3 (sta
 SUITE7_OUT_JSON=repro_suite7.json python3 -I -B anc/verify_o1_suite7_v3.py
 ```
 
-The checker executes all eight groups of exact-rational checks (`7.1`–`7.7`, including the Appendix A scaling, packet, and pure-swirl fixtures) and prints `SUITE_7_V3_PASS`. See [`anc/README.md`](anc/README.md) and [`SHA256SUMS`](SHA256SUMS).
+The checker executes all eight groups of exact-rational checks (`7.1`–`7.7`, including the Appendix A scaling, packet, and pure-swirl fixtures) and prints `SUITE_7_V3_PASS`. See [`anc/README.md`](anc/README.md) and the [v1.1.0 checksums](https://github.com/mrsigx/spin-one-euler/blob/v1.1.0/SHA256SUMS).
+
+## Credits
+
+Brandon Hacker authored the manuscript, personally funded this research for Null Limit Co, and directed the testing and review. He used ChatGPT (OpenAI), Claude (Anthropic), and Gemini (Google) to help develop and check the mathematical arguments, Lean formalization, and code, and to prepare the manuscript.
 
 ## License
 
