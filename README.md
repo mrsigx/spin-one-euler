@@ -3,7 +3,7 @@
 [![Verification Suite & Lean 4 Kernel Replay](https://github.com/mrsigx/spin-one-euler/actions/workflows/verify.yml/badge.svg)](https://github.com/mrsigx/spin-one-euler/actions/workflows/verify.yml)
 
 **Brandon Hacker, Null Limit Co**  
-Public preprint, December 1, 2026. Version 1.1.0 (prior release: [v1.0.0](https://github.com/mrsigx/spin-one-euler/releases/tag/v1.0.0), November 29, 2026).
+Preprint, revised December 5, 2026. Version 1.1.1 (prior release: [v1.1.0](https://github.com/mrsigx/spin-one-euler/releases/tag/v1.1.0), December 1, 2026).
 
 [Read the paper (PDF)](paper.pdf) · [Download the source, Lean 4 formalization, and checker (ZIP)](paper-source.zip) · [Null Limit publication](https://nulllimit.co/publications/spin-one-euler/)
 
@@ -41,7 +41,7 @@ From the repository root or extracted `paper-source.zip`, run with Python 3 (sta
 SUITE7_OUT_JSON=repro_suite7.json python3 -I -B anc/verify_o1_suite7_v3.py
 ```
 
-The checker executes all eight groups of exact-rational checks (`7.1`–`7.7`, including the Appendix A scaling, packet, and pure-swirl fixtures) and prints `SUITE_7_V3_PASS`. See [`anc/README.md`](anc/README.md) and the [v1.1.0 checksums](https://github.com/mrsigx/spin-one-euler/blob/v1.1.0/SHA256SUMS).
+The checker executes all eight groups of exact-rational checks (`7.1`–`7.7`, including the Appendix A scaling, packet, and pure-swirl fixtures) and prints `SUITE_7_V3_PASS`. See [`anc/README.md`](anc/README.md) and the [file checksums](SHA256SUMS).
 
 ## Credits
 
