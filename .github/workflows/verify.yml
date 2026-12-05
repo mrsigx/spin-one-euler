@@ -46,13 +46,24 @@ jobs:
           b = json.loads(Path("anc/suite7_v3_results.json").read_text(encoding="utf-8"))
           assert {k: v for k, v in a.items() if k != "python_version"} == {k: v for k, v in b.items() if k != "python_version"}
           PY
-          set +e
-          python3 -I -B -O anc/verify_o1_suite7_v3.py >/dev/null 2>&1; rc1=$?
-          python3 -I -B -OO anc/verify_o1_suite7_v3.py >/dev/null 2>&1; rc2=$?
-          python3 -I -B -O anc/lean/verify_lean.py >/dev/null 2>&1; rc3=$?
-          python3 -I -B -OO anc/lean/verify_lean.py >/dev/null 2>&1; rc4=$?
-          set -e
-          [[ "$rc1" -eq 2 && "$rc2" -eq 2 && "$rc3" -eq 2 && "$rc4" -eq 2 ]]
+          expected_suite='REFUSED: verify_o1_suite7_v3.py must not run with -O or -OO.'
+          expected_lean='REFUSED: verify_lean.py must not run under Python -O/-OO.'
+          for flag in -O -OO; do
+            set +e
+            suite_output=$(python3 -I -B "$flag" anc/verify_o1_suite7_v3.py 2>&1)
+            suite_rc=$?
+            lean_output=$(python3 -I -B "$flag" anc/lean/verify_lean.py 2>&1)
+            lean_rc=$?
+            set -e
+            if [[ "$suite_rc" -ne 2 || "$suite_output" != "$expected_suite" ]]; then
+              printf 'Unexpected Suite 7 %s result: exit %s; output: %s\n' "$flag" "$suite_rc" "$suite_output" >&2
+              exit 1
+            fi
+            if [[ "$lean_rc" -ne 2 || "$lean_output" != "$expected_lean" ]]; then
+              printf 'Unexpected Lean verifier %s result: exit %s; output: %s\n' "$flag" "$lean_rc" "$lean_output" >&2
+              exit 1
+            fi
+          done
 
   lean4-kernel-replay:
     name: Lean 4.33.1 build, axioms & leanchecker
